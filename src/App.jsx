@@ -1,68 +1,55 @@
 import { NODES, RAW_EDGES } from './data/campusGraph';
-import { MinHeap } from './dsa/MinHeap';
-
-function runHeapVerification() {
-  const pq = new MinHeap();
-  // Insert nodes in arbitrary order with varying priorities
-  pq.push({ id: 'N10', priority: 340 });
-  pq.push({ id: 'N1', priority: 0 });
-  pq.push({ id: 'N4', priority: 185 });
-  pq.push({ id: 'N2', priority: 185 }); // Duplicate priority edge case
-  pq.push({ id: 'N11', priority: 510 });
-
-  const extracted = [];
-  while (!pq.isEmpty()) {
-    extracted.push(pq.pop());
-  }
-
-  return {
-    extracted,
-    operations: pq.operations,
-    emptyPopResult: pq.pop() // Should safely return null
-  };
-}
+import { runShortestPath, findAlternativeRoute } from './dsa/pathFinder';
 
 export default function App() {
-  const heapTest = runHeapVerification();
+  const blocked = new Set(['E13']);
+  const params = {
+    nodes: NODES,
+    edges: RAW_EDGES,
+    blockedEdgeIds: blocked,
+    startId: 'N1',
+    endId: 'N11',
+    constraintMode: 'balanced'
+  };
+
+  const astar = runShortestPath({ ...params, algorithm: 'astar' });
+  const dijkstra = runShortestPath({ ...params, algorithm: 'dijkstra' });
+  const detour = findAlternativeRoute({ ...params, algorithm: 'astar' }, astar);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-8 font-sans">
       <h1 className="text-2xl font-bold text-white">
-        TerrainRoute — Day 2: Binary Min-Heap Verification
+        TerrainRoute — Day 3: Pathfinder Engine Verification
       </h1>
       <p className="text-slate-400 mt-1">
-        Graph loaded ({NODES.length} nodes, {RAW_EDGES.length} edges) + Custom MinHeap verified.
+        Comparing A* vs. Dijkstra from N1 (Main Gate) &rarr; N11 (Udaygiri BH) with E13 blocked.
       </p>
 
-      <div className="mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-5 max-w-xl space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-mono uppercase text-emerald-400">
-            Extract-Min Order Check
-          </span>
-          <span className="text-xs font-mono text-slate-400">
-            Heap Rebalance Ops: {heapTest.operations}
-          </span>
-        </div>
-
-        <div className="space-y-1.5">
-          {heapTest.extracted.map((item, i) => (
-            <div
-              key={`${item.id}-${i}`}
-              className="flex justify-between bg-slate-950 border border-slate-800 px-3 py-2 rounded-lg text-sm font-mono"
-            >
-              <span className="text-indigo-300">
-                #{i + 1} Popped: {item.id}
-              </span>
-              <span className="text-slate-300">priority = {item.priority}</span>
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
+        {[
+          { label: 'A* Heuristic Search', data: astar, color: 'text-indigo-400' },
+          { label: "Dijkstra's Algorithm", data: dijkstra, color: 'text-amber-400' }
+        ].map(({ label, data, color }) => (
+          <div key={label} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2">
+            <div className={`text-sm font-bold ${color}`}>{label}</div>
+            <div className="text-xs font-mono text-slate-300">
+              Path: {data.pathNodes.join(' → ')}
             </div>
-          ))}
-        </div>
-
-        <div className="text-xs text-slate-400 pt-1">
-          Empty-heap <code>pop()</code> safety check:{' '}
-          <span className="font-mono text-emerald-400">{String(heapTest.emptyPopResult)}</span>
-        </div>
+            <div className="text-xs font-mono text-emerald-400">
+              Optimal Cost: {data.totalCost} | Distance: {data.totalDistance}m | Climb: +{data.totalClimb}m
+            </div>
+            <div className="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">
+              Nodes Settled: {data.metrics.nodesPopped} | Relaxations: {data.metrics.edgeRelaxations} | Heap Ops: {data.metrics.heapSwaps}
+            </div>
+          </div>
+        ))}
       </div>
+
+      {detour && (
+        <div className="mt-4 max-w-4xl bg-slate-900 border border-cyan-500/30 rounded-2xl p-4 text-xs font-mono text-cyan-300">
+          2nd-Best Detour (bypassing {detour.bypassedEdgeId}): {detour.pathNodes.join(' → ')} | Cost: {detour.totalCost}
+        </div>
+      )}
     </div>
   );
 }
