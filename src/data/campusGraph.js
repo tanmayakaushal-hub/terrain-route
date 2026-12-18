@@ -1,7 +1,3 @@
-// ============================================================================
-// Day 1: Multi-Constraint Graph Dataset (NIT Hamirpur Campus Topology)
-// ============================================================================
-
 export const NODES = [
   { id: 'N1', name: 'Main Gate (Anu)', x: 85, y: 425, elevation: 855, zone: 'Entry' },
   { id: 'N2', name: 'Admin & Auditorium', x: 215, y: 315, elevation: 880, zone: 'Central' },

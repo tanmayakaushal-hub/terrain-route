@@ -1,7 +1,3 @@
-// ============================================================================
-// Day 2: Custom Binary Min-Heap (Priority Queue) with Operation Telemetry
-// ============================================================================
-
 export class MinHeap {
   constructor() {
     this.heap = [];
