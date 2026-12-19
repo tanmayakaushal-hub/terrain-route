@@ -1,4 +1,28 @@
+// ============================================================================
+// Interactive Leaflet Map over Real OpenStreetMap NIT Hamirpur Roads
+// ============================================================================
+import { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { computeEdgeCost } from '../dsa/pathfinder';
+
+const TILE_LAYERS = {
+  dark: {
+    label: 'Dark',
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  },
+  streets: {
+    label: 'Streets',
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors'
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: '&copy; Esri World Imagery'
+  }
+};
 
 export default function GraphCanvas({
   nodes,
@@ -7,204 +31,219 @@ export default function GraphCanvas({
   onToggleEdge,
   startId,
   endId,
-  onSelectNode,
   primaryPath,
   altPath,
   activeStep,
   constraintMode
 }) {
-  const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
-  const primaryEdgeSet = new Set(primaryPath?.pathEdges || []);
-  const altEdgeSet = new Set(altPath?.pathEdges || []);
-  const primaryNodeSet = new Set(primaryPath?.pathNodes || []);
+  const containerRef = useRef(null);
+  const mapRef = useRef(null);
+  const tileRef = useRef(null);
+  const edgesLayerRef = useRef(null);
+  const nodesLayerRef = useRef(null);
 
-  const visitedSet = activeStep?.visited || new Set();
-  const frontierSet = activeStep?.frontier || new Set();
-  const currentNodeId = activeStep?.currentNode || null;
+  const [mapStyle, setMapStyle] = useState('dark');
+
+  // 1. Initialize Leaflet map once
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = L.map(containerRef.current, {
+      center: [31.7076, 76.5256],
+      zoom: 16,
+      maxZoom: 19,
+      minZoom: 14,
+      zoomControl: true
+    });
+
+    edgesLayerRef.current = L.layerGroup().addTo(map);
+    nodesLayerRef.current = L.layerGroup().addTo(map);
+    mapRef.current = map;
+
+    const landmarks = nodes.filter((n) => n.isLandmark);
+    if (landmarks.length > 0) {
+      const bounds = L.latLngBounds(landmarks.map((n) => [n.lat, n.lng]));
+      map.fitBounds(bounds, { padding: [36, 36] });
+    }
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, [nodes]);
+
+  // 2. Switch base map tiles (Dark / Streets / Satellite) without losing zoom
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (tileRef.current) {
+      map.removeLayer(tileRef.current);
+    }
+
+    const cfg = TILE_LAYERS[mapStyle];
+    tileRef.current = L.tileLayer(cfg.url, {
+      attribution: cfg.attribution,
+      maxZoom: 19
+    }).addTo(map);
+    tileRef.current.bringToBack();
+  }, [mapStyle]);
+
+  // 3. Render real road edges, optimal path, 2nd-best detour, and click-to-block
+  useEffect(() => {
+    const layer = edgesLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+
+    const primaryEdgeSet = new Set(primaryPath?.pathEdges || []);
+    const altEdgeSet = new Set(altPath?.pathEdges || []);
+
+    // Draw base & blocked roads first, then detour, then optimal path on top
+    const orderedEdges = [...edges].sort((a, b) => {
+      const rank = (e) =>
+        primaryEdgeSet.has(e.id) ? 3 : altEdgeSet.has(e.id) ? 2 : blockedEdgeIds.has(e.id) ? 1 : 0;
+      return rank(a) - rank(b);
+    });
+
+    orderedEdges.forEach((edge) => {
+      const isBlocked = blockedEdgeIds.has(edge.id);
+      const isPrimary = primaryEdgeSet.has(edge.id);
+      const isAlt = !isPrimary && altEdgeSet.has(edge.id);
+      const isAccess = edge.highway === 'access';
+      const cost = computeEdgeCost(edge, constraintMode);
+
+      let color = mapStyle === 'streets' ? '#475569' : '#64748b';
+      let weight = isAccess ? 2 : 3;
+      let opacity = isAccess ? 0.35 : 0.45;
+      let dashArray = isAccess ? '3 4' : null;
+
+      if (isBlocked) {
+        color = '#ef4444';
+        weight = 4.5;
+        opacity = 0.95;
+        dashArray = '6 6';
+      } else if (isPrimary) {
+        color = '#10b981';
+        weight = 6;
+        opacity = 0.98;
+        dashArray = null;
+      } else if (isAlt) {
+        color = '#06b6d4';
+        weight = 4;
+        opacity = 0.85;
+        dashArray = '8 6';
+      }
+
+      const line = L.polyline(edge.coords, {
+        color,
+        weight,
+        opacity,
+        dashArray,
+        lineCap: 'round',
+        lineJoin: 'round'
+      }).addTo(layer);
+
+      if (!isAccess) {
+        line.bindTooltip(
+          `${isBlocked ? 'BLOCKED • ' : ''}${edge.distance}m • +${edge.climb}m climb • Cost ${cost} (Click to ${isBlocked ? 'unblock' : 'block'})`,
+          { sticky: true, direction: 'top' }
+        );
+        line.on('click', () => onToggleEdge(edge.id));
+      }
+    });
+  }, [edges, blockedEdgeIds, primaryPath, altPath, constraintMode, mapStyle, onToggleEdge]);
+
+  // 4. Render search exploration dots + 24 campus landmark pins
+  useEffect(() => {
+    const layer = nodesLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+
+    const visitedSet = activeStep?.visited || new Set();
+    const frontierSet = activeStep?.frontier || new Set();
+    const currentNodeId = activeStep?.currentNode || null;
+
+    // Subtle dots on explored road junctions
+    nodes
+      .filter((n) => !n.isLandmark && (visitedSet.has(n.id) || frontierSet.has(n.id)))
+      .forEach((n) => {
+        const isCurrent = n.id === currentNodeId;
+        const isFrontier = frontierSet.has(n.id);
+        L.circleMarker([n.lat, n.lng], {
+          radius: isCurrent ? 5 : 3,
+          color: isCurrent ? '#fbbf24' : isFrontier ? '#f59e0b' : '#818cf8',
+          fillColor: isCurrent ? '#f59e0b' : isFrontier ? '#f59e0b' : '#6366f1',
+          fillOpacity: 0.75,
+          weight: 1
+        }).addTo(layer);
+      });
+
+    // 24 Campus Landmarks
+    nodes
+      .filter((n) => n.isLandmark)
+      .forEach((node) => {
+        const isStart = node.id === startId;
+        const isEnd = node.id === endId;
+
+        const marker = L.circleMarker([node.lat, node.lng], {
+          radius: isStart || isEnd ? 8.5 : 6,
+          fillColor: isStart ? '#4f46e5' : isEnd ? '#059669' : '#0f172a',
+          color: isStart ? '#a5b4fc' : isEnd ? '#6ee7b7' : '#e2e8f0',
+          weight: isStart || isEnd ? 3 : 2,
+          fillOpacity: 0.95
+        }).addTo(layer);
+
+        marker.bindTooltip(`${node.name} (${node.elevation}m)`, {
+          permanent: true,
+          direction: 'top',
+          offset: [0, -8],
+          className:
+            isStart || isEnd
+              ? 'terrain-label terrain-label-active'
+              : 'terrain-label'
+        });
+      });
+  }, [nodes, startId, endId, activeStep]);
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3 overflow-hidden shadow-xl">
-      <svg
-        viewBox="0 0 960 550"
-        className="w-full h-auto bg-slate-950/80 rounded-xl border border-slate-800/60 select-none"
-      >
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path
-              d="M 40 0 L 0 0 0 40"
-              fill="none"
-              stroke="rgba(148, 163, 184, 0.06)"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
+    <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-2 overflow-hidden shadow-xl">
+      {/* Map Style Switcher */}
+      <div className="absolute top-4 right-4 z-[1000] flex bg-slate-950/90 backdrop-blur border border-slate-700 rounded-lg p-1 gap-1">
+        {Object.entries(TILE_LAYERS).map(([key, cfg]) => (
+          <button
+            key={key}
+            onClick={() => setMapStyle(key)}
+            className={`px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition ${
+              mapStyle === key
+                ? 'bg-emerald-600 text-white'
+                : 'text-slate-300 hover:bg-slate-800'
+            }`}
+          >
+            {cfg.label}
+          </button>
+        ))}
+      </div>
 
-        {/* Layer 1: Subtle Topographic Coordinate Grid */}
-        <rect width="960" height="550" fill="url(#grid)" />
+      {/* Interactive Leaflet Map Container */}
+      <div
+        ref={containerRef}
+        className="w-full h-[74vh] min-h-[540px] rounded-xl overflow-hidden z-0"
+      />
 
-        {/* Layer 2: Edges (Pathways) */}
-        {edges.map((edge) => {
-          const from = nodeMap[edge.from];
-          const to = nodeMap[edge.to];
-          const isBlocked = blockedEdgeIds.has(edge.id);
-          const isPrimary = primaryEdgeSet.has(edge.id);
-          const isAlt = !isPrimary && altEdgeSet.has(edge.id);
-
-          const midX = (from.x + to.x) / 2;
-          const midY = (from.y + to.y) / 2;
-          const cost = computeEdgeCost(edge, constraintMode);
-
-          let strokeColor = '#334155'; // slate-700
-          let strokeWidth = 2.5;
-          let dashArray = undefined;
-
-          if (isBlocked) {
-            strokeColor = '#ef4444'; // red-500
-            strokeWidth = 2.5;
-            dashArray = '6 6';
-          } else if (isPrimary) {
-            strokeColor = '#10b981'; // emerald-500
-            strokeWidth = 5;
-          } else if (isAlt) {
-            strokeColor = '#06b6d4'; // cyan-500
-            strokeWidth = 3;
-            dashArray = '8 5';
-          }
-
-          return (
-            <g key={edge.id} className="cursor-pointer group" onClick={() => onToggleEdge(edge.id)}>
-              {/* Invisible wider hit-target so clicking thin edges feels effortless */}
-              <line
-                x1={from.x}
-                y1={from.y}
-                x2={to.x}
-                y2={to.y}
-                stroke="transparent"
-                strokeWidth="18"
-              />
-              {/* Visible pathway line */}
-              <line
-                x1={from.x}
-                y1={from.y}
-                x2={to.x}
-                y2={to.y}
-                stroke={strokeColor}
-                strokeWidth={strokeWidth}
-                strokeDasharray={dashArray}
-                strokeLinecap="round"
-                className="transition-all duration-200 group-hover:opacity-80"
-              />
-              {/* Midpoint cost badge */}
-              <g transform={`translate(${midX}, ${midY})`}>
-                <rect
-                  x="-18"
-                  y="-10"
-                  width="36"
-                  height="20"
-                  rx="6"
-                  fill={isBlocked ? '#450a0a' : '#0f172a'}
-                  stroke={isBlocked ? '#ef4444' : isPrimary ? '#10b981' : '#334155'}
-                  strokeWidth="1"
-                />
-                <text
-                  textAnchor="middle"
-                  dy="4"
-                  fontSize="10"
-                  fontFamily="monospace"
-                  fill={isBlocked ? '#fca5a5' : isPrimary ? '#6ee7b7' : '#94a3b8'}
-                >
-                  {isBlocked ? '✕' : cost}
-                </text>
-              </g>
-            </g>
-          );
-        })}
-
-        {/* Layer 3: Vertices (NIT Hamirpur Landmarks) */}
-        {nodes.map((node) => {
-          const isStart = node.id === startId;
-          const isEnd = node.id === endId;
-          const isCurrent = node.id === currentNodeId;
-          const isVisited = visitedSet.has(node.id);
-          const isFrontier = frontierSet.has(node.id);
-          const isOnPrimary = primaryNodeSet.has(node.id);
-
-          let fill = '#0f172a';
-          let stroke = '#64748b';
-          let radius = 17;
-
-          if (isStart) {
-            fill = '#4f46e5'; // indigo-600
-            stroke = '#a5b4fc';
-            radius = 20;
-          } else if (isEnd) {
-            fill = '#059669'; // emerald-600
-            stroke = '#6ee7b7';
-            radius = 20;
-          } else if (isCurrent) {
-            fill = '#d97706'; // amber-600
-            stroke = '#fde68a';
-            radius = 19;
-          } else if (isOnPrimary) {
-            fill = '#064e3b';
-            stroke = '#10b981';
-          } else if (isVisited) {
-            fill = '#1e293b';
-            stroke = '#818cf8';
-          } else if (isFrontier) {
-            fill = '#1e293b';
-            stroke = '#f59e0b';
-          }
-
-          return (
-            <g
-              key={node.id}
-              transform={`translate(${node.x}, ${node.y})`}
-              className="cursor-pointer"
-              onClick={() => onSelectNode?.(node.id)}
-            >
-              <circle
-                r={radius}
-                fill={fill}
-                stroke={stroke}
-                strokeWidth="2.5"
-                className="transition-all duration-200"
-              />
-              <text
-                textAnchor="middle"
-                dy="4"
-                fontSize="11"
-                fontWeight="700"
-                fontFamily="monospace"
-                fill="#f8fafc"
-              >
-                {node.id}
-              </text>
-              <text
-                textAnchor="middle"
-                y={radius + 14}
-                fontSize="10.5"
-                fontWeight="600"
-                fill={isStart || isEnd ? '#f8fafc' : '#cbd5e1'}
-              >
-                {node.name}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-
-      {/* Compact Color Legend */}
-      <div className="flex flex-wrap items-center gap-4 px-2 pt-3 text-xs text-slate-400">
+      {/* Compact Legend */}
+      <div className="flex flex-wrap items-center gap-5 px-2 pt-2.5 text-xs text-slate-400">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-emerald-500 inline-block" /> Optimal Path
+          <span className="w-3.5 h-1 bg-emerald-500 inline-block rounded" /> Optimal Path
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-cyan-500 inline-block border-t border-dashed border-cyan-400" />{' '}
+          <span className="w-3.5 h-0.5 bg-cyan-400 inline-block border-t border-dashed border-cyan-400" />{' '}
           2nd-Best Detour
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-red-500 inline-block" /> Blocked (Click edge to toggle)
+          <span className="w-3.5 h-0.5 bg-red-500 inline-block" /> Blocked Road (Click any road to toggle)
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 inline-block" /> Explored Road Junctions
         </span>
       </div>
     </div>

@@ -1,0 +1,4694 @@
+{
+  "generatedAt": "2026-12-19T07:47:56.397Z",
+  "source": "OpenStreetMap (API v0.6) + Copernicus DEM (Open-Meteo)",
+  "nodes": [
+    {
+      "id": "G1",
+      "name": "Gate 1",
+      "lat": 31.701833,
+      "lng": 76.522694,
+      "zone": "Entry",
+      "isLandmark": true,
+      "elevation": 875
+    },
+    {
+      "id": "ST",
+      "name": "Shiva Temple",
+      "lat": 31.702111,
+      "lng": 76.524083,
+      "zone": "Central",
+      "isLandmark": true,
+      "elevation": 880
+    },
+    {
+      "id": "AMB",
+      "name": "Ambika",
+      "lat": 31.704028,
+      "lng": 76.5255,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 872
+    },
+    {
+      "id": "PAR",
+      "name": "Parvati",
+      "lat": 31.703778,
+      "lng": 76.526222,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 876
+    },
+    {
+      "id": "OAT",
+      "name": "OAT",
+      "lat": 31.705611,
+      "lng": 76.525306,
+      "zone": "Commons",
+      "isLandmark": true,
+      "elevation": 879
+    },
+    {
+      "id": "GH",
+      "name": "Guest House",
+      "lat": 31.705861,
+      "lng": 76.526472,
+      "zone": "Central",
+      "isLandmark": true,
+      "elevation": 889
+    },
+    {
+      "id": "HC",
+      "name": "Health Centre",
+      "lat": 31.706389,
+      "lng": 76.527806,
+      "zone": "Central",
+      "isLandmark": true,
+      "elevation": 898
+    },
+    {
+      "id": "NLH",
+      "name": "NLH",
+      "lat": 31.706583,
+      "lng": 76.526806,
+      "zone": "Academic",
+      "isLandmark": true,
+      "elevation": 903
+    },
+    {
+      "id": "GND",
+      "name": "Ground",
+      "lat": 31.706778,
+      "lng": 76.525889,
+      "zone": "Athletics",
+      "isLandmark": true,
+      "elevation": 883
+    },
+    {
+      "id": "AUD",
+      "name": "Audi & Library",
+      "lat": 31.707,
+      "lng": 76.527222,
+      "zone": "Academic",
+      "isLandmark": true,
+      "elevation": 899
+    },
+    {
+      "id": "SP",
+      "name": "SP",
+      "lat": 31.707222,
+      "lng": 76.528806,
+      "zone": "Commons",
+      "isLandmark": true,
+      "elevation": 891
+    },
+    {
+      "id": "SAC",
+      "name": "SAC",
+      "lat": 31.708,
+      "lng": 76.525611,
+      "zone": "Commons",
+      "isLandmark": true,
+      "elevation": 875
+    },
+    {
+      "id": "ADM",
+      "name": "Admin",
+      "lat": 31.708083,
+      "lng": 76.527833,
+      "zone": "Central",
+      "isLandmark": true,
+      "elevation": 899
+    },
+    {
+      "id": "4H",
+      "name": "4H",
+      "lat": 31.710944,
+      "lng": 76.526889,
+      "zone": "Commons",
+      "isLandmark": true,
+      "elevation": 898
+    },
+    {
+      "id": "KBH",
+      "name": "KBH & Vindhyachal",
+      "lat": 31.710278,
+      "lng": 76.527222,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 892
+    },
+    {
+      "id": "UDY",
+      "name": "Udaygiri",
+      "lat": 31.70775,
+      "lng": 76.523417,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 882
+    },
+    {
+      "id": "HMG",
+      "name": "Himgiri",
+      "lat": 31.708222,
+      "lng": 76.523972,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 882
+    },
+    {
+      "id": "HMD",
+      "name": "Himadri",
+      "lat": 31.708917,
+      "lng": 76.524056,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 890
+    },
+    {
+      "id": "FP",
+      "name": "Food Plaza",
+      "lat": 31.708778,
+      "lng": 76.522972,
+      "zone": "Commons",
+      "isLandmark": true,
+      "elevation": 883
+    },
+    {
+      "id": "G2",
+      "name": "Gate 2",
+      "lat": 31.708778,
+      "lng": 76.5225,
+      "zone": "Entry",
+      "isLandmark": true,
+      "elevation": 883
+    },
+    {
+      "id": "NLK",
+      "name": "Neelkanth",
+      "lat": 31.710917,
+      "lng": 76.523639,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 879
+    },
+    {
+      "id": "DHL",
+      "name": "Dhauladhar",
+      "lat": 31.71175,
+      "lng": 76.524972,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 885
+    },
+    {
+      "id": "MMG",
+      "name": "Mani Mahesh",
+      "lat": 31.712028,
+      "lng": 76.525528,
+      "zone": "Hostels",
+      "isLandmark": true,
+      "elevation": 898
+    },
+    {
+      "id": "SAT",
+      "name": "Satpura",
+      "lat": 31.713333,
+      "lng": 76.525556,
+      "zone": "North Ridge",
+      "isLandmark": true,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_1651452770",
+      "name": "Junction 1651452770",
+      "lat": 31.711218,
+      "lng": 76.526139,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 901
+    },
+    {
+      "id": "OSM_1651452773",
+      "name": "Junction 1651452773",
+      "lat": 31.711209,
+      "lng": 76.526397,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 901
+    },
+    {
+      "id": "OSM_1651452766",
+      "name": "Junction 1651452766",
+      "lat": 31.711114,
+      "lng": 76.52563,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 895
+    },
+    {
+      "id": "OSM_1651452785",
+      "name": "Junction 1651452785",
+      "lat": 31.711383,
+      "lng": 76.526283,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 901
+    },
+    {
+      "id": "OSM_1651452762",
+      "name": "Junction 1651452762",
+      "lat": 31.71096,
+      "lng": 76.526829,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 898
+    },
+    {
+      "id": "OSM_1651452823",
+      "name": "Junction 1651452823",
+      "lat": 31.712181,
+      "lng": 76.525586,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 898
+    },
+    {
+      "id": "OSM_3387735049",
+      "name": "Junction 3387735049",
+      "lat": 31.711734,
+      "lng": 76.524898,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 885
+    },
+    {
+      "id": "OSM_1651452826",
+      "name": "Junction 1651452826",
+      "lat": 31.712426,
+      "lng": 76.525473,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 898
+    },
+    {
+      "id": "OSM_1651452811",
+      "name": "Junction 1651452811",
+      "lat": 31.711802,
+      "lng": 76.524814,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 885
+    },
+    {
+      "id": "OSM_3387735051",
+      "name": "Junction 3387735051",
+      "lat": 31.712173,
+      "lng": 76.525049,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 898
+    },
+    {
+      "id": "OSM_1651452814",
+      "name": "Junction 1651452814",
+      "lat": 31.711874,
+      "lng": 76.524725,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 885
+    },
+    {
+      "id": "OSM_1651452767",
+      "name": "Junction 1651452767",
+      "lat": 31.711522,
+      "lng": 76.524752,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_1651452744",
+      "name": "Junction 1651452744",
+      "lat": 31.710236,
+      "lng": 76.527148,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452686",
+      "name": "Junction 1651452686",
+      "lat": 31.709142,
+      "lng": 76.525852,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_6583761381",
+      "name": "Junction 6583761381",
+      "lat": 31.709726,
+      "lng": 76.527454,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452678",
+      "name": "Junction 1651452678",
+      "lat": 31.70889,
+      "lng": 76.525617,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 878
+    },
+    {
+      "id": "OSM_1651452819",
+      "name": "Junction 1651452819",
+      "lat": 31.711998,
+      "lng": 76.524482,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 885
+    },
+    {
+      "id": "OSM_1651452836",
+      "name": "Junction 1651452836",
+      "lat": 31.712859,
+      "lng": 76.526829,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 903
+    },
+    {
+      "id": "OSM_1651452820",
+      "name": "Junction 1651452820",
+      "lat": 31.711993,
+      "lng": 76.525997,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 908
+    },
+    {
+      "id": "OSM_1651452743",
+      "name": "Junction 1651452743",
+      "lat": 31.710136,
+      "lng": 76.526886,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452697",
+      "name": "Junction 1651452697",
+      "lat": 31.709454,
+      "lng": 76.527526,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_6583761379",
+      "name": "Junction 6583761379",
+      "lat": 31.709854,
+      "lng": 76.527197,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452690",
+      "name": "Junction 1651452690",
+      "lat": 31.709324,
+      "lng": 76.527586,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_6583761382",
+      "name": "Junction 6583761382",
+      "lat": 31.70947,
+      "lng": 76.527587,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452853",
+      "name": "Junction 1651452853",
+      "lat": 31.713343,
+      "lng": 76.525542,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_3387737074",
+      "name": "Junction 3387737074",
+      "lat": 31.709022,
+      "lng": 76.524357,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 886
+    },
+    {
+      "id": "OSM_6825957340",
+      "name": "Junction 6825957340",
+      "lat": 31.708078,
+      "lng": 76.525558,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 875
+    },
+    {
+      "id": "OSM_1651452771",
+      "name": "Junction 1651452771",
+      "lat": 31.711151,
+      "lng": 76.523772,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 879
+    },
+    {
+      "id": "OSM_1651452780",
+      "name": "Junction 1651452780",
+      "lat": 31.711281,
+      "lng": 76.523418,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 879
+    },
+    {
+      "id": "OSM_1651452851",
+      "name": "Junction 1651452851",
+      "lat": 31.713286,
+      "lng": 76.525991,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 913
+    },
+    {
+      "id": "OSM_1651452672",
+      "name": "Junction 1651452672",
+      "lat": 31.70855,
+      "lng": 76.527559,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_1651452669",
+      "name": "Junction 1651452669",
+      "lat": 31.708339,
+      "lng": 76.527467,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_3387753272",
+      "name": "Junction 3387753272",
+      "lat": 31.708722,
+      "lng": 76.527361,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_1651452720",
+      "name": "Junction 1651452720",
+      "lat": 31.709831,
+      "lng": 76.523009,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 877
+    },
+    {
+      "id": "OSM_1651452867",
+      "name": "Junction 1651452867",
+      "lat": 31.713656,
+      "lng": 76.526591,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_1651452666",
+      "name": "Junction 1651452666",
+      "lat": 31.708258,
+      "lng": 76.527306,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_1651452662",
+      "name": "Junction 1651452662",
+      "lat": 31.708084,
+      "lng": 76.527758,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_3387753139",
+      "name": "Junction 3387753139",
+      "lat": 31.708762,
+      "lng": 76.527315,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_6829010087",
+      "name": "Junction 6829010087",
+      "lat": 31.707945,
+      "lng": 76.52761,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_1651452642",
+      "name": "Junction 1651452642",
+      "lat": 31.707556,
+      "lng": 76.528343,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 889
+    },
+    {
+      "id": "OSM_3387753140",
+      "name": "Junction 3387753140",
+      "lat": 31.708653,
+      "lng": 76.527183,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_3387481062",
+      "name": "Junction 3387481062",
+      "lat": 31.707627,
+      "lng": 76.525983,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_3387437161",
+      "name": "Junction 3387437161",
+      "lat": 31.70811,
+      "lng": 76.526946,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_6583761353",
+      "name": "Junction 6583761353",
+      "lat": 31.707658,
+      "lng": 76.526124,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_1651452640",
+      "name": "Junction 1651452640",
+      "lat": 31.707541,
+      "lng": 76.527259,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_6829010089",
+      "name": "Junction 6829010089",
+      "lat": 31.707793,
+      "lng": 76.527566,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_3387753142",
+      "name": "Junction 3387753142",
+      "lat": 31.708566,
+      "lng": 76.527,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_3387753928",
+      "name": "Junction 3387753928",
+      "lat": 31.709123,
+      "lng": 76.526862,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 904
+    },
+    {
+      "id": "OSM_1651452656",
+      "name": "Junction 1651452656",
+      "lat": 31.707918,
+      "lng": 76.526843,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_3387437157",
+      "name": "Junction 3387437157",
+      "lat": 31.707515,
+      "lng": 76.527205,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 900
+    },
+    {
+      "id": "OSM_1651452616",
+      "name": "Junction 1651452616",
+      "lat": 31.707162,
+      "lng": 76.528713,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_3387754645",
+      "name": "Junction 3387754645",
+      "lat": 31.709197,
+      "lng": 76.526765,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 892
+    },
+    {
+      "id": "OSM_1651452651",
+      "name": "Junction 1651452651",
+      "lat": 31.707765,
+      "lng": 76.526493,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_1651452615",
+      "name": "Junction 1651452615",
+      "lat": 31.707131,
+      "lng": 76.525893,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 883
+    },
+    {
+      "id": "OSM_1651452620",
+      "name": "Junction 1651452620",
+      "lat": 31.707184,
+      "lng": 76.52741,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_6583761334",
+      "name": "Junction 6583761334",
+      "lat": 31.707335,
+      "lng": 76.526977,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_3387749249",
+      "name": "Junction 3387749249",
+      "lat": 31.707082,
+      "lng": 76.52768,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 896
+    },
+    {
+      "id": "OSM_3387754999",
+      "name": "Junction 3387754999",
+      "lat": 31.708987,
+      "lng": 76.52652,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_1651452606",
+      "name": "Junction 1651452606",
+      "lat": 31.706827,
+      "lng": 76.525852,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 883
+    },
+    {
+      "id": "OSM_3387756745",
+      "name": "Junction 3387756745",
+      "lat": 31.706644,
+      "lng": 76.528409,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 886
+    },
+    {
+      "id": "OSM_1651452614",
+      "name": "Junction 1651452614",
+      "lat": 31.707133,
+      "lng": 76.526524,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 883
+    },
+    {
+      "id": "OSM_1651452691",
+      "name": "Junction 1651452691",
+      "lat": 31.709334,
+      "lng": 76.522776,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 877
+    },
+    {
+      "id": "OSM_6825957368",
+      "name": "Junction 6825957368",
+      "lat": 31.706601,
+      "lng": 76.526718,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 903
+    },
+    {
+      "id": "OSM_1651452591",
+      "name": "Junction 1651452591",
+      "lat": 31.706666,
+      "lng": 76.528351,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_6825957329",
+      "name": "Junction 6825957329",
+      "lat": 31.707878,
+      "lng": 76.524438,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 871
+    },
+    {
+      "id": "OSM_3387442052",
+      "name": "Junction 3387442052",
+      "lat": 31.707352,
+      "lng": 76.526702,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 899
+    },
+    {
+      "id": "OSM_6825957367",
+      "name": "Junction 6825957367",
+      "lat": 31.706069,
+      "lng": 76.527242,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 903
+    },
+    {
+      "id": "OSM_1651452582",
+      "name": "Junction 1651452582",
+      "lat": 31.706563,
+      "lng": 76.528449,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 886
+    },
+    {
+      "id": "OSM_6825540101",
+      "name": "Junction 6825540101",
+      "lat": 31.706567,
+      "lng": 76.528761,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 886
+    },
+    {
+      "id": "OSM_1651452559",
+      "name": "Junction 1651452559",
+      "lat": 31.705886,
+      "lng": 76.526002,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 889
+    },
+    {
+      "id": "OSM_6825957328",
+      "name": "Junction 6825957328",
+      "lat": 31.708043,
+      "lng": 76.52448,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 871
+    },
+    {
+      "id": "OSM_1651452754",
+      "name": "Junction 1651452754",
+      "lat": 31.710536,
+      "lng": 76.52377,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 891
+    },
+    {
+      "id": "OSM_1651452693",
+      "name": "Junction 1651452693",
+      "lat": 31.70937,
+      "lng": 76.522446,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 865
+    },
+    {
+      "id": "OSM_3387453071",
+      "name": "Junction 3387453071",
+      "lat": 31.705912,
+      "lng": 76.526634,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 889
+    },
+    {
+      "id": "OSM_1651452594",
+      "name": "Junction 1651452594",
+      "lat": 31.706689,
+      "lng": 76.527978,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 896
+    },
+    {
+      "id": "OSM_1651452558",
+      "name": "Junction 1651452558",
+      "lat": 31.705869,
+      "lng": 76.526384,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 889
+    },
+    {
+      "id": "OSM_6825957369",
+      "name": "Junction 6825957369",
+      "lat": 31.706371,
+      "lng": 76.528413,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 886
+    },
+    {
+      "id": "OSM_6825540104",
+      "name": "Junction 6825540104",
+      "lat": 31.706442,
+      "lng": 76.527735,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 898
+    },
+    {
+      "id": "OSM_3387453076",
+      "name": "Junction 3387453076",
+      "lat": 31.704994,
+      "lng": 76.527209,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 897
+    },
+    {
+      "id": "OSM_3387476625",
+      "name": "Junction 3387476625",
+      "lat": 31.705216,
+      "lng": 76.5274,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 897
+    },
+    {
+      "id": "OSM_6825957366",
+      "name": "Junction 6825957366",
+      "lat": 31.706956,
+      "lng": 76.527693,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 896
+    },
+    {
+      "id": "OSM_13676989103",
+      "name": "Junction 13676989103",
+      "lat": 31.705574,
+      "lng": 76.525331,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 879
+    },
+    {
+      "id": "OSM_1651452450",
+      "name": "Junction 1651452450",
+      "lat": 31.703823,
+      "lng": 76.526397,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 876
+    },
+    {
+      "id": "OSM_3387476628",
+      "name": "Junction 3387476628",
+      "lat": 31.704242,
+      "lng": 76.527148,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 888
+    },
+    {
+      "id": "OSM_1651452430",
+      "name": "Junction 1651452430",
+      "lat": 31.703142,
+      "lng": 76.526356,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 883
+    },
+    {
+      "id": "OSM_1651452437",
+      "name": "Junction 1651452437",
+      "lat": 31.703305,
+      "lng": 76.525366,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 882
+    },
+    {
+      "id": "OSM_6825957317",
+      "name": "Junction 6825957317",
+      "lat": 31.705144,
+      "lng": 76.524659,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 876
+    },
+    {
+      "id": "OSM_1651452357",
+      "name": "Junction 1651452357",
+      "lat": 31.702178,
+      "lng": 76.524669,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 890
+    },
+    {
+      "id": "OSM_1651452320",
+      "name": "Junction 1651452320",
+      "lat": 31.701899,
+      "lng": 76.523982,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 880
+    },
+    {
+      "id": "OSM_6583776395",
+      "name": "Junction 6583776395",
+      "lat": 31.701557,
+      "lng": 76.522895,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 878
+    },
+    {
+      "id": "OSM_1651452349",
+      "name": "Junction 1651452349",
+      "lat": 31.702064,
+      "lng": 76.522732,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 875
+    },
+    {
+      "id": "OSM_1651452312",
+      "name": "Junction 1651452312",
+      "lat": 31.701849,
+      "lng": 76.522562,
+      "zone": "Road",
+      "isLandmark": false,
+      "elevation": 875
+    }
+  ],
+  "edges": [
+    {
+      "id": "R1",
+      "from": "OSM_1651452770",
+      "to": "OSM_1651452766",
+      "distance": 54,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7112182,
+          76.5261389
+        ],
+        [
+          31.7110717,
+          76.5258685
+        ],
+        [
+          31.7110663,
+          76.5257617
+        ],
+        [
+          31.7111144,
+          76.5256297
+        ]
+      ],
+      "climb": 6,
+      "crowd": 6
+    },
+    {
+      "id": "R2",
+      "from": "OSM_1651452770",
+      "to": "OSM_1651452773",
+      "distance": 26,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7112182,
+          76.5261389
+        ],
+        [
+          31.7112449,
+          76.5263086
+        ],
+        [
+          31.7112092,
+          76.5263966
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R3",
+      "from": "OSM_1651452770",
+      "to": "OSM_1651452823",
+      "distance": 121,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7112182,
+          76.5261389
+        ],
+        [
+          31.7112717,
+          76.5260509
+        ],
+        [
+          31.7115657,
+          76.5258372
+        ],
+        [
+          31.7116994,
+          76.5257618
+        ],
+        [
+          31.7121806,
+          76.5255858
+        ]
+      ],
+      "climb": 3,
+      "crowd": 4
+    },
+    {
+      "id": "R4",
+      "from": "OSM_1651452773",
+      "to": "OSM_1651452785",
+      "distance": 22,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7112092,
+          76.5263966
+        ],
+        [
+          31.7113038,
+          76.5263114
+        ],
+        [
+          31.7113826,
+          76.5262826
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R5",
+      "from": "OSM_1651452773",
+      "to": "OSM_1651452762",
+      "distance": 50,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7112092,
+          76.5263966
+        ],
+        [
+          31.7111155,
+          76.5266062
+        ],
+        [
+          31.7109597,
+          76.5268288
+        ]
+      ],
+      "climb": 3,
+      "crowd": 4
+    },
+    {
+      "id": "R6",
+      "from": "OSM_1651452766",
+      "to": "OSM_1651452686",
+      "distance": 235,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7111144,
+          76.5256297
+        ],
+        [
+          31.7110128,
+          76.5257303
+        ],
+        [
+          31.7109487,
+          76.5258246
+        ],
+        [
+          31.7107647,
+          76.5259999
+        ],
+        [
+          31.7105319,
+          76.526031
+        ],
+        [
+          31.7099468,
+          76.5259898
+        ],
+        [
+          31.7097553,
+          76.5260085
+        ],
+        [
+          31.7091417,
+          76.5258521
+        ]
+      ],
+      "climb": 4,
+      "crowd": 5
+    },
+    {
+      "id": "R7",
+      "from": "OSM_1651452766",
+      "to": "OSM_3387735049",
+      "distance": 98,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7111144,
+          76.5256297
+        ],
+        [
+          31.7112321,
+          76.5255103
+        ],
+        [
+          31.7114459,
+          76.5252589
+        ],
+        [
+          31.7117345,
+          76.5248984
+        ]
+      ],
+      "climb": 10,
+      "crowd": 4
+    },
+    {
+      "id": "R8",
+      "from": "OSM_1651452785",
+      "to": "OSM_1651452836",
+      "distance": 175,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7113826,
+          76.5262826
+        ],
+        [
+          31.7114766,
+          76.526305
+        ],
+        [
+          31.7116042,
+          76.5263278
+        ],
+        [
+          31.7117462,
+          76.5264094
+        ],
+        [
+          31.7121028,
+          76.5266206
+        ],
+        [
+          31.7124299,
+          76.5267954
+        ],
+        [
+          31.712623,
+          76.5267832
+        ],
+        [
+          31.7128588,
+          76.5268286
+        ]
+      ],
+      "climb": 2,
+      "crowd": 4
+    },
+    {
+      "id": "R9",
+      "from": "OSM_1651452785",
+      "to": "OSM_1651452820",
+      "distance": 83,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7113826,
+          76.5262826
+        ],
+        [
+          31.7114605,
+          76.5262222
+        ],
+        [
+          31.7115316,
+          76.5261915
+        ],
+        [
+          31.7115943,
+          76.5262043
+        ],
+        [
+          31.7117604,
+          76.5262491
+        ],
+        [
+          31.7118856,
+          76.5262116
+        ],
+        [
+          31.7119717,
+          76.5260964
+        ],
+        [
+          31.7119932,
+          76.5259974
+        ]
+      ],
+      "climb": 7,
+      "crowd": 4
+    },
+    {
+      "id": "R10",
+      "from": "OSM_1651452762",
+      "to": "OSM_1651452744",
+      "distance": 101,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7109597,
+          76.5268288
+        ],
+        [
+          31.7106156,
+          76.5272046
+        ],
+        [
+          31.7105426,
+          76.5272885
+        ],
+        [
+          31.7105032,
+          76.5272925
+        ],
+        [
+          31.7104109,
+          76.5272639
+        ],
+        [
+          31.7102364,
+          76.5271484
+        ]
+      ],
+      "climb": 6,
+      "crowd": 5
+    },
+    {
+      "id": "R11",
+      "from": "OSM_1651452823",
+      "to": "OSM_1651452826",
+      "distance": 29,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7121806,
+          76.5255858
+        ],
+        [
+          31.7123356,
+          76.525523
+        ],
+        [
+          31.7124265,
+          76.5254727
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R12",
+      "from": "OSM_3387735049",
+      "to": "OSM_1651452811",
+      "distance": 11,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7117345,
+          76.5248984
+        ],
+        [
+          31.7118019,
+          76.5248143
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R13",
+      "from": "OSM_3387735049",
+      "to": "OSM_3387735051",
+      "distance": 52,
+      "highway": "residential",
+      "coords": [
+        [
+          31.7117345,
+          76.5248984
+        ],
+        [
+          31.7119072,
+          76.5250053
+        ],
+        [
+          31.7121726,
+          76.525049
+        ]
+      ],
+      "climb": 13,
+      "crowd": 4
+    },
+    {
+      "id": "R14",
+      "from": "OSM_1651452826",
+      "to": "OSM_1651452853",
+      "distance": 113,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7124265,
+          76.5254727
+        ],
+        [
+          31.7125335,
+          76.5253533
+        ],
+        [
+          31.712619,
+          76.5252841
+        ],
+        [
+          31.7126939,
+          76.5252716
+        ],
+        [
+          31.7127954,
+          76.5252904
+        ],
+        [
+          31.7129238,
+          76.5253533
+        ],
+        [
+          31.7131055,
+          76.5254098
+        ],
+        [
+          31.7133428,
+          76.5255422
+        ]
+      ],
+      "climb": 8,
+      "crowd": 4
+    },
+    {
+      "id": "R15",
+      "from": "OSM_1651452826",
+      "to": "OSM_3387735051",
+      "distance": 49,
+      "highway": "residential",
+      "coords": [
+        [
+          31.7124265,
+          76.5254727
+        ],
+        [
+          31.7121726,
+          76.525049
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R16",
+      "from": "OSM_1651452811",
+      "to": "OSM_1651452767",
+      "distance": 32,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7118019,
+          76.5248143
+        ],
+        [
+          31.7116384,
+          76.5247498
+        ],
+        [
+          31.7115224,
+          76.5247516
+        ]
+      ],
+      "climb": 6,
+      "crowd": 4
+    },
+    {
+      "id": "R17",
+      "from": "OSM_1651452811",
+      "to": "OSM_1651452814",
+      "distance": 12,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7118019,
+          76.5248143
+        ],
+        [
+          31.7118737,
+          76.5247247
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R18",
+      "from": "OSM_3387735051",
+      "to": "OSM_1651452814",
+      "distance": 46,
+      "highway": "residential",
+      "coords": [
+        [
+          31.7121726,
+          76.525049
+        ],
+        [
+          31.7120263,
+          76.5249266
+        ],
+        [
+          31.7118737,
+          76.5247247
+        ]
+      ],
+      "climb": 13,
+      "crowd": 4
+    },
+    {
+      "id": "R19",
+      "from": "OSM_1651452814",
+      "to": "OSM_1651452771",
+      "distance": 133,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7118737,
+          76.5247247
+        ],
+        [
+          31.7118202,
+          76.5245613
+        ],
+        [
+          31.7117186,
+          76.5244733
+        ],
+        [
+          31.7116117,
+          76.5244544
+        ],
+        [
+          31.7114299,
+          76.524379
+        ],
+        [
+          31.7112962,
+          76.5242533
+        ],
+        [
+          31.7112107,
+          76.5241025
+        ],
+        [
+          31.7111412,
+          76.5239391
+        ],
+        [
+          31.7111508,
+          76.5237723
+        ]
+      ],
+      "climb": 6,
+      "crowd": 4
+    },
+    {
+      "id": "R20",
+      "from": "OSM_1651452814",
+      "to": "OSM_1651452819",
+      "distance": 27,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7118737,
+          76.5247247
+        ],
+        [
+          31.7119226,
+          76.5246507
+        ],
+        [
+          31.7119859,
+          76.524555
+        ],
+        [
+          31.7119978,
+          76.5244817
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R21",
+      "from": "OSM_1651452744",
+      "to": "OSM_1651452743",
+      "distance": 29,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7102364,
+          76.5271484
+        ],
+        [
+          31.7102499,
+          76.5270722
+        ],
+        [
+          31.7101358,
+          76.526886
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R22",
+      "from": "OSM_1651452744",
+      "to": "OSM_6583761381",
+      "distance": 64,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7102364,
+          76.5271484
+        ],
+        [
+          31.7097255,
+          76.5274536
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R23",
+      "from": "OSM_1651452686",
+      "to": "OSM_1651452743",
+      "distance": 209,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7091417,
+          76.5258521
+        ],
+        [
+          31.7091415,
+          76.525944
+        ],
+        [
+          31.7091736,
+          76.5260257
+        ],
+        [
+          31.7092299,
+          76.5261131
+        ],
+        [
+          31.7093318,
+          76.5261473
+        ],
+        [
+          31.709441,
+          76.5261319
+        ],
+        [
+          31.7094783,
+          76.5261639
+        ],
+        [
+          31.7094834,
+          76.5263932
+        ],
+        [
+          31.7094249,
+          76.5266604
+        ],
+        [
+          31.7094677,
+          76.5267107
+        ],
+        [
+          31.7095532,
+          76.5266919
+        ],
+        [
+          31.7098075,
+          76.5264742
+        ],
+        [
+          31.7101358,
+          76.526886
+        ]
+      ],
+      "climb": 1,
+      "crowd": 5
+    },
+    {
+      "id": "R24",
+      "from": "OSM_1651452686",
+      "to": "OSM_1651452678",
+      "distance": 36,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7091417,
+          76.5258521
+        ],
+        [
+          31.7088902,
+          76.5256171
+        ]
+      ],
+      "climb": 13,
+      "crowd": 5
+    },
+    {
+      "id": "R25",
+      "from": "OSM_6583761381",
+      "to": "OSM_1651452697",
+      "distance": 31,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7097255,
+          76.5274536
+        ],
+        [
+          31.7094538,
+          76.5275259
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R26",
+      "from": "OSM_6583761381",
+      "to": "OSM_1651452690",
+      "distance": 78,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7097255,
+          76.5274536
+        ],
+        [
+          31.7096551,
+          76.5275534
+        ],
+        [
+          31.7096221,
+          76.5277184
+        ],
+        [
+          31.7095673,
+          76.5277814
+        ],
+        [
+          31.7094914,
+          76.5277653
+        ],
+        [
+          31.7094156,
+          76.5277761
+        ],
+        [
+          31.7093148,
+          76.5277032
+        ],
+        [
+          31.7093163,
+          76.5276513
+        ],
+        [
+          31.709324,
+          76.5275862
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R27",
+      "from": "OSM_1651452678",
+      "to": "OSM_6825957340",
+      "distance": 94,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7088902,
+          76.5256171
+        ],
+        [
+          31.7085192,
+          76.5255062
+        ],
+        [
+          31.7083726,
+          76.5254623
+        ],
+        [
+          31.7082679,
+          76.5254716
+        ],
+        [
+          31.7081818,
+          76.5254816
+        ],
+        [
+          31.7080782,
+          76.5255579
+        ]
+      ],
+      "climb": 3,
+      "crowd": 7
+    },
+    {
+      "id": "R28",
+      "from": "OSM_1651452678",
+      "to": "OSM_3387737074",
+      "distance": 130,
+      "highway": "footway",
+      "coords": [
+        [
+          31.7088902,
+          76.5256171
+        ],
+        [
+          31.7090666,
+          76.5252173
+        ],
+        [
+          31.7091857,
+          76.5249287
+        ],
+        [
+          31.709022,
+          76.5243574
+        ]
+      ],
+      "climb": 8,
+      "crowd": 6
+    },
+    {
+      "id": "R29",
+      "from": "OSM_1651452836",
+      "to": "OSM_1651452867",
+      "distance": 177,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7128588,
+          76.5268286
+        ],
+        [
+          31.7128348,
+          76.5268724
+        ],
+        [
+          31.7127891,
+          76.5269842
+        ],
+        [
+          31.7128639,
+          76.5271727
+        ],
+        [
+          31.7129334,
+          76.5273047
+        ],
+        [
+          31.7130457,
+          76.5273738
+        ],
+        [
+          31.7131312,
+          76.5273047
+        ],
+        [
+          31.7132863,
+          76.5270533
+        ],
+        [
+          31.7133772,
+          76.5267705
+        ],
+        [
+          31.7134788,
+          76.5265694
+        ],
+        [
+          31.7136558,
+          76.5265906
+        ]
+      ],
+      "climb": 3,
+      "crowd": 4
+    },
+    {
+      "id": "R30",
+      "from": "OSM_1651452836",
+      "to": "OSM_1651452851",
+      "distance": 105,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7128588,
+          76.5268286
+        ],
+        [
+          31.7128655,
+          76.5268239
+        ],
+        [
+          31.7130723,
+          76.5266795
+        ],
+        [
+          31.7131416,
+          76.5264501
+        ],
+        [
+          31.7131203,
+          76.5263181
+        ],
+        [
+          31.7130989,
+          76.5261987
+        ],
+        [
+          31.7131149,
+          76.5261233
+        ],
+        [
+          31.713286,
+          76.5259913
+        ]
+      ],
+      "climb": 10,
+      "crowd": 4
+    },
+    {
+      "id": "R31",
+      "from": "OSM_1651452743",
+      "to": "OSM_6583761379",
+      "distance": 43,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7101358,
+          76.526886
+        ],
+        [
+          31.7098542,
+          76.5271967
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R32",
+      "from": "OSM_1651452697",
+      "to": "OSM_1651452690",
+      "distance": 16,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7094538,
+          76.5275259
+        ],
+        [
+          31.709324,
+          76.5275862
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R33",
+      "from": "OSM_1651452697",
+      "to": "OSM_6583761382",
+      "distance": 6,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7094538,
+          76.5275259
+        ],
+        [
+          31.7094703,
+          76.527587
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R34",
+      "from": "OSM_1651452690",
+      "to": "OSM_1651452672",
+      "distance": 94,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.709324,
+          76.5275862
+        ],
+        [
+          31.7091918,
+          76.5276787
+        ],
+        [
+          31.7090688,
+          76.5277415
+        ],
+        [
+          31.7089512,
+          76.5277541
+        ],
+        [
+          31.7087587,
+          76.5276975
+        ],
+        [
+          31.7086925,
+          76.5276535
+        ],
+        [
+          31.7086357,
+          76.5276158
+        ],
+        [
+          31.7085502,
+          76.5275593
+        ]
+      ],
+      "climb": 8,
+      "crowd": 5
+    },
+    {
+      "id": "R35",
+      "from": "OSM_6825957340",
+      "to": "OSM_3387481062",
+      "distance": 67,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7080782,
+          76.5255579
+        ],
+        [
+          31.7078773,
+          76.5257227
+        ],
+        [
+          31.7078433,
+          76.5258056
+        ],
+        [
+          31.7078049,
+          76.5258995
+        ],
+        [
+          31.7078021,
+          76.5259071
+        ],
+        [
+          31.7077291,
+          76.5259356
+        ],
+        [
+          31.7077137,
+          76.5259416
+        ],
+        [
+          31.7076269,
+          76.5259826
+        ]
+      ],
+      "climb": 15,
+      "crowd": 7
+    },
+    {
+      "id": "R36",
+      "from": "OSM_1651452771",
+      "to": "OSM_1651452720",
+      "distance": 164,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7111508,
+          76.5237723
+        ],
+        [
+          31.7102082,
+          76.5231528
+        ],
+        [
+          31.7101303,
+          76.5231151
+        ],
+        [
+          31.7100398,
+          76.523078
+        ],
+        [
+          31.7099061,
+          76.5230529
+        ],
+        [
+          31.7098312,
+          76.5230089
+        ]
+      ],
+      "climb": 2,
+      "crowd": 4
+    },
+    {
+      "id": "R37",
+      "from": "OSM_1651452771",
+      "to": "OSM_1651452780",
+      "distance": 37,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7111508,
+          76.5237723
+        ],
+        [
+          31.711232,
+          76.5235526
+        ],
+        [
+          31.7112811,
+          76.5234179
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R38",
+      "from": "OSM_1651452672",
+      "to": "OSM_1651452669",
+      "distance": 25,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7085502,
+          76.5275593
+        ],
+        [
+          31.7083393,
+          76.5274667
+        ]
+      ],
+      "climb": 4,
+      "crowd": 7
+    },
+    {
+      "id": "R39",
+      "from": "OSM_1651452672",
+      "to": "OSM_3387753272",
+      "distance": 27,
+      "highway": "path",
+      "coords": [
+        [
+          31.7085502,
+          76.5275593
+        ],
+        [
+          31.7087221,
+          76.5273613
+        ]
+      ],
+      "climb": 4,
+      "crowd": 7
+    },
+    {
+      "id": "R40",
+      "from": "OSM_1651452669",
+      "to": "OSM_1651452666",
+      "distance": 18,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7083393,
+          76.5274667
+        ],
+        [
+          31.7082583,
+          76.5273058
+        ]
+      ],
+      "climb": 4,
+      "crowd": 7
+    },
+    {
+      "id": "R41",
+      "from": "OSM_1651452669",
+      "to": "OSM_1651452662",
+      "distance": 40,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7083393,
+          76.5274667
+        ],
+        [
+          31.7080835,
+          76.527758
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R42",
+      "from": "OSM_3387753272",
+      "to": "OSM_3387753139",
+      "distance": 6,
+      "highway": "path",
+      "coords": [
+        [
+          31.7087221,
+          76.5273613
+        ],
+        [
+          31.708762,
+          76.5273154
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R43",
+      "from": "OSM_3387753272",
+      "to": "OSM_3387754645",
+      "distance": 116,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7087221,
+          76.5273613
+        ],
+        [
+          31.7088146,
+          76.5274767
+        ],
+        [
+          31.7092431,
+          76.5269619
+        ],
+        [
+          31.7092129,
+          76.526902
+        ],
+        [
+          31.7091752,
+          76.5269489
+        ],
+        [
+          31.7091604,
+          76.5269007
+        ],
+        [
+          31.7092015,
+          76.5268685
+        ],
+        [
+          31.7091965,
+          76.5267654
+        ]
+      ],
+      "climb": 12,
+      "crowd": 9
+    },
+    {
+      "id": "R44",
+      "from": "OSM_1651452720",
+      "to": "OSM_1651452754",
+      "distance": 151,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7098312,
+          76.5230089
+        ],
+        [
+          31.7097403,
+          76.5231409
+        ],
+        [
+          31.709735,
+          76.5232729
+        ],
+        [
+          31.7097885,
+          76.5234111
+        ],
+        [
+          31.7098152,
+          76.5235117
+        ],
+        [
+          31.7098633,
+          76.5236311
+        ],
+        [
+          31.7099596,
+          76.5237191
+        ],
+        [
+          31.7100665,
+          76.5237191
+        ],
+        [
+          31.7101895,
+          76.5237254
+        ],
+        [
+          31.7102643,
+          76.5236185
+        ],
+        [
+          31.7105363,
+          76.52377
+        ]
+      ],
+      "climb": 14,
+      "crowd": 4
+    },
+    {
+      "id": "R45",
+      "from": "OSM_1651452720",
+      "to": "OSM_1651452691",
+      "distance": 65,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7098312,
+          76.5230089
+        ],
+        [
+          31.7097938,
+          76.5229461
+        ],
+        [
+          31.709735,
+          76.5228832
+        ],
+        [
+          31.7096494,
+          76.5228455
+        ],
+        [
+          31.7095585,
+          76.5228455
+        ],
+        [
+          31.7094302,
+          76.5228518
+        ],
+        [
+          31.7093607,
+          76.5228392
+        ],
+        [
+          31.709334,
+          76.5227764
+        ]
+      ],
+      "climb": 0,
+      "crowd": 4
+    },
+    {
+      "id": "R46",
+      "from": "OSM_1651452666",
+      "to": "OSM_3387437161",
+      "distance": 38,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7082583,
+          76.5273058
+        ],
+        [
+          31.7081632,
+          76.5270839
+        ],
+        [
+          31.7081099,
+          76.5269459
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R47",
+      "from": "OSM_1651452666",
+      "to": "OSM_3387753142",
+      "distance": 48,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7082583,
+          76.5273058
+        ],
+        [
+          31.7083772,
+          76.5271723
+        ],
+        [
+          31.7084568,
+          76.5270769
+        ],
+        [
+          31.7084956,
+          76.5270318
+        ],
+        [
+          31.7085435,
+          76.5269732
+        ],
+        [
+          31.708566,
+          76.5270005
+        ]
+      ],
+      "climb": 4,
+      "crowd": 9
+    },
+    {
+      "id": "R48",
+      "from": "OSM_1651452662",
+      "to": "OSM_6829010087",
+      "distance": 21,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7080835,
+          76.527758
+        ],
+        [
+          31.7079447,
+          76.5276102
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R49",
+      "from": "OSM_1651452662",
+      "to": "OSM_1651452642",
+      "distance": 81,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7080835,
+          76.527758
+        ],
+        [
+          31.707556,
+          76.528343
+        ]
+      ],
+      "climb": 10,
+      "crowd": 7
+    },
+    {
+      "id": "R50",
+      "from": "OSM_3387753139",
+      "to": "OSM_3387753140",
+      "distance": 17,
+      "highway": "path",
+      "coords": [
+        [
+          31.708762,
+          76.5273154
+        ],
+        [
+          31.708653,
+          76.5271828
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R51",
+      "from": "OSM_3387753139",
+      "to": "OSM_3387753928",
+      "distance": 59,
+      "highway": "steps",
+      "coords": [
+        [
+          31.708762,
+          76.5273154
+        ],
+        [
+          31.7088578,
+          76.5272027
+        ],
+        [
+          31.7089724,
+          76.5270525
+        ],
+        [
+          31.7091228,
+          76.5268625
+        ]
+      ],
+      "climb": 5,
+      "crowd": 9
+    },
+    {
+      "id": "R52",
+      "from": "OSM_6829010087",
+      "to": "OSM_1651452640",
+      "distance": 56,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7079447,
+          76.5276102
+        ],
+        [
+          31.707721,
+          76.5273722
+        ],
+        [
+          31.7075414,
+          76.5272593
+        ]
+      ],
+      "climb": 1,
+      "crowd": 7
+    },
+    {
+      "id": "R53",
+      "from": "OSM_6829010087",
+      "to": "OSM_6829010089",
+      "distance": 25,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7079447,
+          76.5276102
+        ],
+        [
+          31.7078962,
+          76.5276834
+        ],
+        [
+          31.7077926,
+          76.527566
+        ]
+      ],
+      "climb": 5,
+      "crowd": 9
+    },
+    {
+      "id": "R54",
+      "from": "OSM_1651452642",
+      "to": "OSM_1651452616",
+      "distance": 57,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.707556,
+          76.528343
+        ],
+        [
+          31.7074675,
+          76.528436
+        ],
+        [
+          31.7073486,
+          76.5286103
+        ],
+        [
+          31.7071617,
+          76.528713
+        ]
+      ],
+      "climb": 2,
+      "crowd": 7
+    },
+    {
+      "id": "R55",
+      "from": "OSM_1651452642",
+      "to": "OSM_3387756745",
+      "distance": 115,
+      "highway": "steps",
+      "coords": [
+        [
+          31.707556,
+          76.528343
+        ],
+        [
+          31.707354,
+          76.5281413
+        ],
+        [
+          31.7070572,
+          76.5281419
+        ],
+        [
+          31.7069236,
+          76.5281966
+        ],
+        [
+          31.7067313,
+          76.5283334
+        ],
+        [
+          31.7066439,
+          76.5284093
+        ]
+      ],
+      "climb": 5,
+      "crowd": 9
+    },
+    {
+      "id": "R56",
+      "from": "OSM_3387753140",
+      "to": "OSM_3387753142",
+      "distance": 23,
+      "highway": "path",
+      "coords": [
+        [
+          31.708653,
+          76.5271828
+        ],
+        [
+          31.7086783,
+          76.5271298
+        ],
+        [
+          31.708566,
+          76.5270005
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R57",
+      "from": "OSM_3387753140",
+      "to": "OSM_3387753142",
+      "distance": 34,
+      "highway": "path",
+      "coords": [
+        [
+          31.708653,
+          76.5271828
+        ],
+        [
+          31.7085956,
+          76.5272121
+        ],
+        [
+          31.7084987,
+          76.5270898
+        ],
+        [
+          31.708566,
+          76.5270005
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R58",
+      "from": "OSM_3387481062",
+      "to": "OSM_1651452615",
+      "distance": 57,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7076269,
+          76.5259826
+        ],
+        [
+          31.7075682,
+          76.525991
+        ],
+        [
+          31.70749,
+          76.526011
+        ],
+        [
+          31.7073437,
+          76.525981
+        ],
+        [
+          31.7071312,
+          76.5258928
+        ]
+      ],
+      "climb": 7,
+      "crowd": 7
+    },
+    {
+      "id": "R59",
+      "from": "OSM_3387481062",
+      "to": "OSM_6583761353",
+      "distance": 14,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7076269,
+          76.5259826
+        ],
+        [
+          31.707658,
+          76.5261236
+        ]
+      ],
+      "climb": 5,
+      "crowd": 9
+    },
+    {
+      "id": "R60",
+      "from": "OSM_3387481062",
+      "to": "OSM_6825957329",
+      "distance": 168,
+      "highway": "steps",
+      "coords": [
+        [
+          31.7076269,
+          76.5259826
+        ],
+        [
+          31.7075933,
+          76.5251702
+        ],
+        [
+          31.7075781,
+          76.5250037
+        ],
+        [
+          31.7076815,
+          76.5249948
+        ],
+        [
+          31.7077748,
+          76.5249921
+        ],
+        [
+          31.7077827,
+          76.5248661
+        ],
+        [
+          31.7078776,
+          76.5244379
+        ]
+      ],
+      "climb": 19,
+      "crowd": 9
+    },
+    {
+      "id": "R61",
+      "from": "OSM_3387437161",
+      "to": "OSM_3387754999",
+      "distance": 133,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7081099,
+          76.5269459
+        ],
+        [
+          31.7084142,
+          76.5266458
+        ],
+        [
+          31.7085877,
+          76.5263629
+        ],
+        [
+          31.7087656,
+          76.526273
+        ],
+        [
+          31.7089874,
+          76.52652
+        ]
+      ],
+      "climb": 9,
+      "crowd": 7
+    },
+    {
+      "id": "R62",
+      "from": "OSM_3387437161",
+      "to": "OSM_1651452656",
+      "distance": 24,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7081099,
+          76.5269459
+        ],
+        [
+          31.7079637,
+          76.5268769
+        ],
+        [
+          31.7079184,
+          76.5268425
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R63",
+      "from": "OSM_6583761353",
+      "to": "OSM_1651452651",
+      "distance": 40,
+      "highway": "steps",
+      "coords": [
+        [
+          31.707658,
+          76.5261236
+        ],
+        [
+          31.7077352,
+          76.526171
+        ],
+        [
+          31.7077653,
+          76.5264928
+        ]
+      ],
+      "climb": 5,
+      "crowd": 9
+    },
+    {
+      "id": "R64",
+      "from": "OSM_6583761353",
+      "to": "OSM_1651452615",
+      "distance": 80,
+      "highway": "steps",
+      "coords": [
+        [
+          31.707658,
+          76.5261236
+        ],
+        [
+          31.7071449,
+          76.5261391
+        ],
+        [
+          31.7071312,
+          76.5258928
+        ]
+      ],
+      "climb": 7,
+      "crowd": 9
+    },
+    {
+      "id": "R65",
+      "from": "OSM_1651452640",
+      "to": "OSM_1651452620",
+      "distance": 43,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7075414,
+          76.5272593
+        ],
+        [
+          31.7072498,
+          76.5273435
+        ],
+        [
+          31.707184,
+          76.5274103
+        ]
+      ],
+      "climb": 1,
+      "crowd": 7
+    },
+    {
+      "id": "R66",
+      "from": "OSM_1651452640",
+      "to": "OSM_3387437157",
+      "distance": 6,
+      "highway": "footway",
+      "coords": [
+        [
+          31.7075414,
+          76.5272593
+        ],
+        [
+          31.7075153,
+          76.5272055
+        ]
+      ],
+      "climb": 0,
+      "crowd": 8
+    },
+    {
+      "id": "R67",
+      "from": "OSM_1651452640",
+      "to": "OSM_3387749249",
+      "distance": 69,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7075414,
+          76.5272593
+        ],
+        [
+          31.7073616,
+          76.5275807
+        ],
+        [
+          31.7070816,
+          76.5276801
+        ]
+      ],
+      "climb": 4,
+      "crowd": 7
+    },
+    {
+      "id": "R68",
+      "from": "OSM_3387753928",
+      "to": "OSM_3387754999",
+      "distance": 41,
+      "highway": "path",
+      "coords": [
+        [
+          31.7091228,
+          76.5268625
+        ],
+        [
+          31.7089461,
+          76.5266195
+        ],
+        [
+          31.7089874,
+          76.52652
+        ]
+      ],
+      "climb": 13,
+      "crowd": 5
+    },
+    {
+      "id": "R69",
+      "from": "OSM_3387753928",
+      "to": "OSM_3387754645",
+      "distance": 12,
+      "highway": "path",
+      "coords": [
+        [
+          31.7091228,
+          76.5268625
+        ],
+        [
+          31.7091965,
+          76.5267654
+        ]
+      ],
+      "climb": 12,
+      "crowd": 5
+    },
+    {
+      "id": "R70",
+      "from": "OSM_1651452656",
+      "to": "OSM_3387437157",
+      "distance": 59,
+      "highway": "footway",
+      "coords": [
+        [
+          31.7079184,
+          76.5268425
+        ],
+        [
+          31.7078137,
+          76.5268596
+        ],
+        [
+          31.7077096,
+          76.5269325
+        ],
+        [
+          31.7075153,
+          76.5272055
+        ]
+      ],
+      "climb": 0,
+      "crowd": 8
+    },
+    {
+      "id": "R71",
+      "from": "OSM_1651452656",
+      "to": "OSM_3387442052",
+      "distance": 67,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7079184,
+          76.5268425
+        ],
+        [
+          31.7076253,
+          76.5267809
+        ],
+        [
+          31.7075236,
+          76.5266964
+        ],
+        [
+          31.7074095,
+          76.5266614
+        ],
+        [
+          31.7073525,
+          76.5267022
+        ]
+      ],
+      "climb": 1,
+      "crowd": 7
+    },
+    {
+      "id": "R72",
+      "from": "OSM_1651452656",
+      "to": "OSM_1651452651",
+      "distance": 42,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7079184,
+          76.5268425
+        ],
+        [
+          31.707735,
+          76.5266094
+        ],
+        [
+          31.7077653,
+          76.5264928
+        ]
+      ],
+      "climb": 10,
+      "crowd": 7
+    },
+    {
+      "id": "R73",
+      "from": "OSM_3387437157",
+      "to": "OSM_6583761334",
+      "distance": 29,
+      "highway": "footway",
+      "coords": [
+        [
+          31.7075153,
+          76.5272055
+        ],
+        [
+          31.707335,
+          76.5269773
+        ]
+      ],
+      "climb": 1,
+      "crowd": 8
+    },
+    {
+      "id": "R74",
+      "from": "OSM_1651452616",
+      "to": "OSM_6825540101",
+      "distance": 69,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7071617,
+          76.528713
+        ],
+        [
+          31.7069355,
+          76.5288005
+        ],
+        [
+          31.7068178,
+          76.52883
+        ],
+        [
+          31.7067163,
+          76.5288326
+        ],
+        [
+          31.7066349,
+          76.5288059
+        ],
+        [
+          31.7065665,
+          76.5287609
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R75",
+      "from": "OSM_3387754645",
+      "to": "OSM_3387754999",
+      "distance": 35,
+      "highway": "path",
+      "coords": [
+        [
+          31.7091965,
+          76.5267654
+        ],
+        [
+          31.7091955,
+          76.5267606
+        ],
+        [
+          31.7089922,
+          76.526508
+        ],
+        [
+          31.7089874,
+          76.52652
+        ]
+      ],
+      "climb": 1,
+      "crowd": 5
+    },
+    {
+      "id": "R76",
+      "from": "OSM_1651452651",
+      "to": "OSM_1651452614",
+      "distance": 70,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7077653,
+          76.5264928
+        ],
+        [
+          31.7076841,
+          76.5264991
+        ],
+        [
+          31.7071334,
+          76.5265243
+        ]
+      ],
+      "climb": 7,
+      "crowd": 7
+    },
+    {
+      "id": "R77",
+      "from": "OSM_1651452615",
+      "to": "OSM_1651452606",
+      "distance": 34,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7071312,
+          76.5258928
+        ],
+        [
+          31.7068269,
+          76.5258518
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R78",
+      "from": "OSM_1651452620",
+      "to": "OSM_6825957368",
+      "distance": 92,
+      "highway": "steps",
+      "coords": [
+        [
+          31.707184,
+          76.5274103
+        ],
+        [
+          31.7067919,
+          76.5269497
+        ],
+        [
+          31.7066005,
+          76.5267184
+        ]
+      ],
+      "climb": 4,
+      "crowd": 9
+    },
+    {
+      "id": "R79",
+      "from": "OSM_1651452620",
+      "to": "OSM_3387749249",
+      "distance": 35,
+      "highway": "footway",
+      "coords": [
+        [
+          31.707184,
+          76.5274103
+        ],
+        [
+          31.7070271,
+          76.5276181
+        ],
+        [
+          31.7070816,
+          76.5276801
+        ]
+      ],
+      "climb": 3,
+      "crowd": 8
+    },
+    {
+      "id": "R80",
+      "from": "OSM_3387749249",
+      "to": "OSM_1651452591",
+      "distance": 79,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7070816,
+          76.5276801
+        ],
+        [
+          31.7068868,
+          76.5280894
+        ],
+        [
+          31.7066659,
+          76.5283511
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R81",
+      "from": "OSM_1651452606",
+      "to": "OSM_1651452559",
+      "distance": 110,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7068269,
+          76.5258518
+        ],
+        [
+          31.7062848,
+          76.5258205
+        ],
+        [
+          31.7061556,
+          76.5258047
+        ],
+        [
+          31.7060694,
+          76.5258553
+        ],
+        [
+          31.705886,
+          76.5260024
+        ]
+      ],
+      "climb": 6,
+      "crowd": 7
+    },
+    {
+      "id": "R82",
+      "from": "OSM_1651452691",
+      "to": "OSM_1651452693",
+      "distance": 32,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.709334,
+          76.5227764
+        ],
+        [
+          31.7093714,
+          76.5226821
+        ],
+        [
+          31.7093768,
+          76.5226004
+        ],
+        [
+          31.7093697,
+          76.5224461
+        ]
+      ],
+      "climb": 12,
+      "crowd": 4
+    },
+    {
+      "id": "R83",
+      "from": "OSM_6825957368",
+      "to": "OSM_6825957367",
+      "distance": 77,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7066005,
+          76.5267184
+        ],
+        [
+          31.7060693,
+          76.5272417
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R84",
+      "from": "OSM_1651452591",
+      "to": "OSM_1651452582",
+      "distance": 15,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7066659,
+          76.5283511
+        ],
+        [
+          31.7066079,
+          76.5284079
+        ],
+        [
+          31.7065633,
+          76.5284489
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R85",
+      "from": "OSM_1651452591",
+      "to": "OSM_1651452594",
+      "distance": 38,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7066659,
+          76.5283511
+        ],
+        [
+          31.7067406,
+          76.5281648
+        ],
+        [
+          31.7067208,
+          76.5280746
+        ],
+        [
+          31.7066894,
+          76.5279779
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R86",
+      "from": "OSM_6825957329",
+      "to": "OSM_6825957328",
+      "distance": 25,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7078776,
+          76.5244379
+        ],
+        [
+          31.707988,
+          76.52455
+        ],
+        [
+          31.7080429,
+          76.5244799
+        ]
+      ],
+      "climb": 0,
+      "crowd": 5
+    },
+    {
+      "id": "R87",
+      "from": "OSM_6825957367",
+      "to": "OSM_6825540104",
+      "distance": 65,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7060693,
+          76.5272417
+        ],
+        [
+          31.7061397,
+          76.5274024
+        ],
+        [
+          31.7062263,
+          76.5275696
+        ],
+        [
+          31.7063412,
+          76.5276825
+        ],
+        [
+          31.7064423,
+          76.5277349
+        ]
+      ],
+      "climb": 5,
+      "crowd": 7
+    },
+    {
+      "id": "R88",
+      "from": "OSM_6825957367",
+      "to": "OSM_3387453071",
+      "distance": 60,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7060693,
+          76.5272417
+        ],
+        [
+          31.7059932,
+          76.5269873
+        ],
+        [
+          31.7059123,
+          76.5266335
+        ]
+      ],
+      "climb": 14,
+      "crowd": 7
+    },
+    {
+      "id": "R89",
+      "from": "OSM_1651452582",
+      "to": "OSM_6825957369",
+      "distance": 22,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7065633,
+          76.5284489
+        ],
+        [
+          31.7064426,
+          76.5284403
+        ],
+        [
+          31.7063715,
+          76.5284132
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R90",
+      "from": "OSM_1651452582",
+      "to": "OSM_6825540101",
+      "distance": 30,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7065633,
+          76.5284489
+        ],
+        [
+          31.7065433,
+          76.5286277
+        ],
+        [
+          31.7065665,
+          76.5287609
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R91",
+      "from": "OSM_6825540101",
+      "to": "OSM_6825957369",
+      "distance": 40,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7065665,
+          76.5287609
+        ],
+        [
+          31.7064824,
+          76.5286578
+        ],
+        [
+          31.7064296,
+          76.5285871
+        ],
+        [
+          31.7063861,
+          76.528509
+        ],
+        [
+          31.7063715,
+          76.5284132
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R92",
+      "from": "OSM_1651452559",
+      "to": "OSM_1651452558",
+      "distance": 37,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.705886,
+          76.5260024
+        ],
+        [
+          31.7058532,
+          76.5261325
+        ],
+        [
+          31.7058692,
+          76.5263839
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R93",
+      "from": "OSM_1651452559",
+      "to": "OSM_13676989103",
+      "distance": 119,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.705886,
+          76.5260024
+        ],
+        [
+          31.7059508,
+          76.5258635
+        ],
+        [
+          31.7059877,
+          76.5257245
+        ],
+        [
+          31.7059916,
+          76.5256028
+        ],
+        [
+          31.7059162,
+          76.5255027
+        ],
+        [
+          31.705803,
+          76.5254468
+        ],
+        [
+          31.7056424,
+          76.5254173
+        ],
+        [
+          31.7054608,
+          76.5254091
+        ],
+        [
+          31.7055736,
+          76.5253307
+        ]
+      ],
+      "climb": 10,
+      "crowd": 7
+    },
+    {
+      "id": "R94",
+      "from": "OSM_3387453071",
+      "to": "OSM_1651452558",
+      "distance": 24,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7059123,
+          76.5266335
+        ],
+        [
+          31.7058692,
+          76.5263839
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R95",
+      "from": "OSM_3387453071",
+      "to": "OSM_3387453076",
+      "distance": 129,
+      "highway": "path",
+      "coords": [
+        [
+          31.7059123,
+          76.5266335
+        ],
+        [
+          31.7057311,
+          76.5267946
+        ],
+        [
+          31.7056077,
+          76.5268135
+        ],
+        [
+          31.7054683,
+          76.5267505
+        ],
+        [
+          31.7052108,
+          76.5268261
+        ],
+        [
+          31.7049937,
+          76.5272093
+        ]
+      ],
+      "climb": 8,
+      "crowd": 7
+    },
+    {
+      "id": "R96",
+      "from": "OSM_1651452594",
+      "to": "OSM_6825540104",
+      "distance": 36,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7066894,
+          76.5279779
+        ],
+        [
+          31.7065803,
+          76.527889
+        ],
+        [
+          31.7065266,
+          76.5278094
+        ],
+        [
+          31.7065188,
+          76.5277979
+        ],
+        [
+          31.7064423,
+          76.5277349
+        ]
+      ],
+      "climb": 2,
+      "crowd": 7
+    },
+    {
+      "id": "R97",
+      "from": "OSM_1651452594",
+      "to": "OSM_6825957366",
+      "distance": 69,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7066894,
+          76.5279779
+        ],
+        [
+          31.7066316,
+          76.5278784
+        ],
+        [
+          31.7066138,
+          76.5278157
+        ],
+        [
+          31.7066605,
+          76.5277085
+        ],
+        [
+          31.7067427,
+          76.5277033
+        ],
+        [
+          31.706825,
+          76.5277451
+        ],
+        [
+          31.7068628,
+          76.5278
+        ],
+        [
+          31.7069561,
+          76.5276929
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R98",
+      "from": "OSM_6825957369",
+      "to": "OSM_3387476625",
+      "distance": 161,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7063715,
+          76.5284132
+        ],
+        [
+          31.7063155,
+          76.5283821
+        ],
+        [
+          31.7061658,
+          76.5282255
+        ],
+        [
+          31.7060553,
+          76.5281217
+        ],
+        [
+          31.7055773,
+          76.5277101
+        ],
+        [
+          31.7052161,
+          76.5274001
+        ]
+      ],
+      "climb": 11,
+      "crowd": 7
+    },
+    {
+      "id": "R99",
+      "from": "OSM_3387453076",
+      "to": "OSM_1651452450",
+      "distance": 153,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7049937,
+          76.5272093
+        ],
+        [
+          31.7047058,
+          76.5269622
+        ],
+        [
+          31.7041283,
+          76.5264846
+        ],
+        [
+          31.7039679,
+          76.5264091
+        ],
+        [
+          31.7038235,
+          76.5263966
+        ]
+      ],
+      "climb": 21,
+      "crowd": 5
+    },
+    {
+      "id": "R100",
+      "from": "OSM_3387453076",
+      "to": "OSM_3387476625",
+      "distance": 31,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7049937,
+          76.5272093
+        ],
+        [
+          31.7052161,
+          76.5274001
+        ]
+      ],
+      "climb": 0,
+      "crowd": 7
+    },
+    {
+      "id": "R101",
+      "from": "OSM_3387476625",
+      "to": "OSM_3387476628",
+      "distance": 115,
+      "highway": "residential",
+      "coords": [
+        [
+          31.7052161,
+          76.5274001
+        ],
+        [
+          31.7051005,
+          76.5274689
+        ],
+        [
+          31.7046913,
+          76.5272562
+        ],
+        [
+          31.7042424,
+          76.5271483
+        ]
+      ],
+      "climb": 9,
+      "crowd": 5
+    },
+    {
+      "id": "R102",
+      "from": "OSM_13676989103",
+      "to": "OSM_6825957317",
+      "distance": 97,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7055736,
+          76.5253307
+        ],
+        [
+          31.7055553,
+          76.5252878
+        ],
+        [
+          31.7055508,
+          76.5252395
+        ],
+        [
+          31.7055204,
+          76.5251912
+        ],
+        [
+          31.7054869,
+          76.5251447
+        ],
+        [
+          31.7054504,
+          76.5251286
+        ],
+        [
+          31.705423,
+          76.5251018
+        ],
+        [
+          31.705388,
+          76.5251018
+        ],
+        [
+          31.7053469,
+          76.5251125
+        ],
+        [
+          31.7052954,
+          76.5251515
+        ],
+        [
+          31.7052141,
+          76.5250226
+        ],
+        [
+          31.7051922,
+          76.5249223
+        ],
+        [
+          31.705158,
+          76.5248477
+        ],
+        [
+          31.7051228,
+          76.5247602
+        ],
+        [
+          31.7051109,
+          76.5247112
+        ],
+        [
+          31.7051441,
+          76.5246588
+        ]
+      ],
+      "climb": 3,
+      "crowd": 5
+    },
+    {
+      "id": "R103",
+      "from": "OSM_1651452450",
+      "to": "OSM_1651452430",
+      "distance": 78,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7038235,
+          76.5263966
+        ],
+        [
+          31.7036203,
+          76.526428
+        ],
+        [
+          31.7034377,
+          76.5264709
+        ],
+        [
+          31.703246,
+          76.5264119
+        ],
+        [
+          31.7031421,
+          76.5263561
+        ]
+      ],
+      "climb": 7,
+      "crowd": 5
+    },
+    {
+      "id": "R104",
+      "from": "OSM_1651452430",
+      "to": "OSM_1651452357",
+      "distance": 239,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7031421,
+          76.5263561
+        ],
+        [
+          31.7029933,
+          76.5260497
+        ],
+        [
+          31.7029517,
+          76.5259386
+        ],
+        [
+          31.7029555,
+          76.5258231
+        ],
+        [
+          31.7029895,
+          76.5256142
+        ],
+        [
+          31.7029971,
+          76.525512
+        ],
+        [
+          31.7029945,
+          76.5253818
+        ],
+        [
+          31.7025599,
+          76.5252205
+        ],
+        [
+          31.7022143,
+          76.5250929
+        ],
+        [
+          31.7021174,
+          76.5250643
+        ],
+        [
+          31.7020972,
+          76.5250187
+        ],
+        [
+          31.7021237,
+          76.5248276
+        ],
+        [
+          31.7021781,
+          76.5246685
+        ]
+      ],
+      "climb": 7,
+      "crowd": 4
+    },
+    {
+      "id": "R105",
+      "from": "OSM_1651452430",
+      "to": "OSM_1651452437",
+      "distance": 97,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7031421,
+          76.5263561
+        ],
+        [
+          31.7031551,
+          76.5260572
+        ],
+        [
+          31.7031551,
+          76.5258309
+        ],
+        [
+          31.7032193,
+          76.5256172
+        ],
+        [
+          31.7033049,
+          76.5253658
+        ]
+      ],
+      "climb": 1,
+      "crowd": 4
+    },
+    {
+      "id": "R106",
+      "from": "OSM_1651452437",
+      "to": "OSM_1651452357",
+      "distance": 158,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7033049,
+          76.5253658
+        ],
+        [
+          31.7033049,
+          76.5252401
+        ],
+        [
+          31.7032674,
+          76.5251207
+        ],
+        [
+          31.7031444,
+          76.5249887
+        ],
+        [
+          31.7029894,
+          76.5248945
+        ],
+        [
+          31.7028076,
+          76.5248316
+        ],
+        [
+          31.7025456,
+          76.524819
+        ],
+        [
+          31.7024172,
+          76.5247876
+        ],
+        [
+          31.7022419,
+          76.5247704
+        ],
+        [
+          31.7021781,
+          76.5246685
+        ]
+      ],
+      "climb": 8,
+      "crowd": 4
+    },
+    {
+      "id": "R107",
+      "from": "OSM_1651452357",
+      "to": "OSM_1651452320",
+      "distance": 74,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7021781,
+          76.5246685
+        ],
+        [
+          31.7021499,
+          76.5243854
+        ],
+        [
+          31.7018994,
+          76.5239823
+        ]
+      ],
+      "climb": 10,
+      "crowd": 4
+    },
+    {
+      "id": "R108",
+      "from": "OSM_1651452320",
+      "to": "OSM_6583776395",
+      "distance": 127,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7018994,
+          76.5239823
+        ],
+        [
+          31.701655,
+          76.5236999
+        ],
+        [
+          31.7015226,
+          76.5234974
+        ],
+        [
+          31.7014615,
+          76.5233166
+        ],
+        [
+          31.7014227,
+          76.5231034
+        ],
+        [
+          31.701477,
+          76.5229744
+        ],
+        [
+          31.7015568,
+          76.5228952
+        ]
+      ],
+      "climb": 2,
+      "crowd": 4
+    },
+    {
+      "id": "R109",
+      "from": "OSM_6583776395",
+      "to": "OSM_1651452312",
+      "distance": 46,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7015568,
+          76.5228952
+        ],
+        [
+          31.7017262,
+          76.5227652
+        ],
+        [
+          31.701849,
+          76.5225622
+        ]
+      ],
+      "climb": 3,
+      "crowd": 4
+    },
+    {
+      "id": "R110",
+      "from": "OSM_6583776395",
+      "to": "OSM_1651452349",
+      "distance": 59,
+      "highway": "unclassified",
+      "coords": [
+        [
+          31.7015568,
+          76.5228952
+        ],
+        [
+          31.7020642,
+          76.5227317
+        ]
+      ],
+      "climb": 3,
+      "crowd": 4
+    },
+    {
+      "id": "A1",
+      "from": "G1",
+      "to": "OSM_1651452312",
+      "distance": 13,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.701833,
+          76.522694
+        ],
+        [
+          31.701849,
+          76.522562
+        ]
+      ]
+    },
+    {
+      "id": "A2",
+      "from": "ST",
+      "to": "OSM_1651452320",
+      "distance": 25,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.702111,
+          76.524083
+        ],
+        [
+          31.701899,
+          76.523982
+        ]
+      ]
+    },
+    {
+      "id": "A3",
+      "from": "AMB",
+      "to": "OSM_1651452437",
+      "distance": 81,
+      "climb": 10,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.704028,
+          76.5255
+        ],
+        [
+          31.703305,
+          76.525366
+        ]
+      ]
+    },
+    {
+      "id": "A4",
+      "from": "PAR",
+      "to": "OSM_1651452450",
+      "distance": 17,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.703778,
+          76.526222
+        ],
+        [
+          31.703823,
+          76.526397
+        ]
+      ]
+    },
+    {
+      "id": "A5",
+      "from": "OAT",
+      "to": "OSM_13676989103",
+      "distance": 5,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.705611,
+          76.525306
+        ],
+        [
+          31.705574,
+          76.525331
+        ]
+      ]
+    },
+    {
+      "id": "A6",
+      "from": "GH",
+      "to": "OSM_1651452558",
+      "distance": 8,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.705861,
+          76.526472
+        ],
+        [
+          31.705869,
+          76.526384
+        ]
+      ]
+    },
+    {
+      "id": "A7",
+      "from": "HC",
+      "to": "OSM_6825540104",
+      "distance": 9,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.706389,
+          76.527806
+        ],
+        [
+          31.706442,
+          76.527735
+        ]
+      ]
+    },
+    {
+      "id": "A8",
+      "from": "NLH",
+      "to": "OSM_6825957368",
+      "distance": 9,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.706583,
+          76.526806
+        ],
+        [
+          31.706601,
+          76.526718
+        ]
+      ]
+    },
+    {
+      "id": "A9",
+      "from": "GND",
+      "to": "OSM_1651452606",
+      "distance": 6,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.706778,
+          76.525889
+        ],
+        [
+          31.706827,
+          76.525852
+        ]
+      ]
+    },
+    {
+      "id": "A10",
+      "from": "AUD",
+      "to": "OSM_1651452620",
+      "distance": 27,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.707,
+          76.527222
+        ],
+        [
+          31.707184,
+          76.52741
+        ]
+      ]
+    },
+    {
+      "id": "A11",
+      "from": "SP",
+      "to": "OSM_1651452616",
+      "distance": 11,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.707222,
+          76.528806
+        ],
+        [
+          31.707162,
+          76.528713
+        ]
+      ]
+    },
+    {
+      "id": "A12",
+      "from": "SAC",
+      "to": "OSM_6825957340",
+      "distance": 10,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708,
+          76.525611
+        ],
+        [
+          31.708078,
+          76.525558
+        ]
+      ]
+    },
+    {
+      "id": "A13",
+      "from": "ADM",
+      "to": "OSM_1651452662",
+      "distance": 7,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708083,
+          76.527833
+        ],
+        [
+          31.708084,
+          76.527758
+        ]
+      ]
+    },
+    {
+      "id": "A14",
+      "from": "4H",
+      "to": "OSM_1651452762",
+      "distance": 6,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.710944,
+          76.526889
+        ],
+        [
+          31.71096,
+          76.526829
+        ]
+      ]
+    },
+    {
+      "id": "A15",
+      "from": "KBH",
+      "to": "OSM_1651452744",
+      "distance": 8,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.710278,
+          76.527222
+        ],
+        [
+          31.710236,
+          76.527148
+        ]
+      ]
+    },
+    {
+      "id": "A16",
+      "from": "UDY",
+      "to": "OSM_6825957329",
+      "distance": 98,
+      "climb": 11,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.70775,
+          76.523417
+        ],
+        [
+          31.707878,
+          76.524438
+        ]
+      ]
+    },
+    {
+      "id": "A17",
+      "from": "HMG",
+      "to": "OSM_6825957328",
+      "distance": 52,
+      "climb": 11,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708222,
+          76.523972
+        ],
+        [
+          31.708043,
+          76.52448
+        ]
+      ]
+    },
+    {
+      "id": "A18",
+      "from": "HMD",
+      "to": "OSM_3387737074",
+      "distance": 31,
+      "climb": 4,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708917,
+          76.524056
+        ],
+        [
+          31.709022,
+          76.524357
+        ]
+      ]
+    },
+    {
+      "id": "A19",
+      "from": "FP",
+      "to": "OSM_1651452691",
+      "distance": 65,
+      "climb": 6,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708778,
+          76.522972
+        ],
+        [
+          31.709334,
+          76.522776
+        ]
+      ]
+    },
+    {
+      "id": "A20",
+      "from": "G2",
+      "to": "OSM_1651452693",
+      "distance": 66,
+      "climb": 18,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.708778,
+          76.5225
+        ],
+        [
+          31.70937,
+          76.522446
+        ]
+      ]
+    },
+    {
+      "id": "A21",
+      "from": "NLK",
+      "to": "OSM_1651452771",
+      "distance": 29,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.710917,
+          76.523639
+        ],
+        [
+          31.711151,
+          76.523772
+        ]
+      ]
+    },
+    {
+      "id": "A22",
+      "from": "DHL",
+      "to": "OSM_3387735049",
+      "distance": 7,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.71175,
+          76.524972
+        ],
+        [
+          31.711734,
+          76.524898
+        ]
+      ]
+    },
+    {
+      "id": "A23",
+      "from": "MMG",
+      "to": "OSM_1651452823",
+      "distance": 18,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.712028,
+          76.525528
+        ],
+        [
+          31.712181,
+          76.525586
+        ]
+      ]
+    },
+    {
+      "id": "A24",
+      "from": "SAT",
+      "to": "OSM_1651452853",
+      "distance": 5,
+      "climb": 0,
+      "crowd": 4,
+      "highway": "access",
+      "coords": [
+        [
+          31.713333,
+          76.525556
+        ],
+        [
+          31.713343,
+          76.525542
+        ]
+      ]
+    }
+  ]
+}

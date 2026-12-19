@@ -1,24 +1,24 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Route, RotateCcw } from 'lucide-react';
-import { NODES, RAW_EDGES } from './data/campusGraph';
+import { NODES, LANDMARKS, RAW_EDGES } from './data/campusGraph';
 import { runShortestPath, findAlternativeRoute } from './dsa/pathfinder';
 import GraphCanvas from './components/GraphCanvas';
 
 export default function App() {
-  const [startId, setStartId] = useState('N1');
-  const [endId, setEndId] = useState('N11');
+  const [startId, setStartId] = useState('G1');
+  const [endId, setEndId] = useState('KBH');
   const [algorithm, setAlgorithm] = useState('astar');
   const [constraintMode, setConstraintMode] = useState('balanced');
   const [blockedEdgeIds, setBlockedEdgeIds] = useState(() => new Set());
 
-  const handleToggleEdge = (edgeId) => {
+  const handleToggleEdge = useCallback((edgeId) => {
     setBlockedEdgeIds((prev) => {
       const next = new Set(prev);
       if (next.has(edgeId)) next.delete(edgeId);
       else next.add(edgeId);
       return next;
     });
-  };
+  }, []);
 
   const primaryResult = useMemo(
     () =>
@@ -56,40 +56,45 @@ export default function App() {
       ? primaryResult.steps[primaryResult.steps.length - 1]
       : null;
 
+  const nodeMap = useMemo(() => Object.fromEntries(NODES.map((n) => [n.id, n])), []);
+  const startName = nodeMap[startId]?.name || startId;
+  const endName = nodeMap[endId]?.name || endId;
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 font-sans">
-      <div className="max-w-6xl mx-auto space-y-5">
-        {/* Header */}
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Route className="w-6 h-6 text-emerald-400" />
+    <div className="min-h-screen bg-slate-950 text-slate-100 px-3 py-3 md:px-5 md:py-4 font-sans">
+      <div className="max-w-[1600px] mx-auto space-y-3">
+        {/* Compact Top Bar */}
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-bold text-white flex items-center gap-2">
+              <Route className="w-5 h-5 text-emerald-400" />
               TerrainRoute — NIT Hamirpur
             </h1>
-            <p className="text-sm text-slate-400">
-              Click any pathway on the map to simulate a road closure and trigger instant detour rerouting.
-            </p>
+            <span className="hidden lg:inline text-xs text-slate-400">
+              Real OpenStreetMap road network ({NODES.length} vertices, {RAW_EDGES.length} road segments)
+            </span>
           </div>
+
           <button
             onClick={() => setBlockedEdgeIds(new Set())}
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset Blocks ({blockedEdgeIds.size})
           </button>
         </header>
 
         {/* Controls Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3">
           <label className="text-xs text-slate-400 space-y-1">
             <span>Origin</span>
             <select
               value={startId}
               onChange={(e) => setStartId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-sm text-white"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
-              {NODES.map((n) => (
+              {LANDMARKS.map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.id}: {n.name}
+                  {n.name}
                 </option>
               ))}
             </select>
@@ -100,11 +105,11 @@ export default function App() {
             <select
               value={endId}
               onChange={(e) => setEndId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-sm text-white"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
-              {NODES.map((n) => (
+              {LANDMARKS.map((n) => (
                 <option key={n.id} value={n.id}>
-                  {n.id}: {n.name}
+                  {n.name}
                 </option>
               ))}
             </select>
@@ -115,7 +120,7 @@ export default function App() {
             <select
               value={algorithm}
               onChange={(e) => setAlgorithm(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-sm text-white"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
               <option value="astar">A* Heuristic Search</option>
               <option value="dijkstra">Dijkstra&apos;s Algorithm</option>
@@ -127,7 +132,7 @@ export default function App() {
             <select
               value={constraintMode}
               onChange={(e) => setConstraintMode(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-sm text-white"
+              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
               <option value="balanced">Balanced (All 3)</option>
               <option value="distance">Shortest Distance</option>
@@ -137,7 +142,7 @@ export default function App() {
           </label>
         </div>
 
-        {/* Interactive SVG Graph Map */}
+        {/* Real Interactive Leaflet Map */}
         <GraphCanvas
           nodes={NODES}
           edges={RAW_EDGES}
@@ -151,23 +156,24 @@ export default function App() {
           constraintMode={constraintMode}
         />
 
-        {/* Quick Route Summary */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap justify-between gap-3 text-sm">
+        {/* Route & Telemetry Summary Bar */}
+        <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap justify-between gap-3 text-sm">
           {primaryResult.found ? (
             <>
               <div className="font-mono text-emerald-400">
-                Path: {primaryResult.pathNodes.join(' → ')}
+                {startName} &rarr; {endName} ({primaryResult.pathEdges.length} segments)
               </div>
-              <div className="text-slate-300 font-mono text-xs flex items-center gap-4">
-                <span>Cost: {primaryResult.totalCost}</span>
+              <div className="text-slate-300 font-mono text-xs flex flex-wrap items-center gap-4">
                 <span>Dist: {primaryResult.totalDistance}m</span>
                 <span>Climb: +{primaryResult.totalClimb}m</span>
-                <span>Avg Crowd: {primaryResult.avgCrowd}/10</span>
+                <span>Cost: {primaryResult.totalCost}</span>
+                <span>Junctions Popped: {primaryResult.metrics.nodesPopped}</span>
+                <span>Heap Ops: {primaryResult.metrics.heapSwaps}</span>
               </div>
             </>
           ) : (
             <div className="text-red-400 font-medium">
-              No valid path exists—too many pathways are blocked! Click a red edge to reopen it.
+              No valid path exists—click a red blocked road on the map to reopen it.
             </div>
           )}
         </div>
