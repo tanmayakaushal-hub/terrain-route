@@ -1,12 +1,17 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Route, RotateCcw } from 'lucide-react';
-import { NODES, LANDMARKS, RAW_EDGES } from './data/campusGraph';
+import {
+  NODES,
+  CAMPUS_LANDMARKS,
+  DEPARTMENTS,
+  RAW_EDGES
+} from './data/campusGraph';
 import { runShortestPath, findAlternativeRoute } from './dsa/pathfinder';
 import GraphCanvas from './components/GraphCanvas';
 
 export default function App() {
-  const [startId, setStartId] = useState('G1');
-  const [endId, setEndId] = useState('KBH');
+  const [startId, setStartId] = useState('');
+  const [endId, setEndId] = useState('');
   const [algorithm, setAlgorithm] = useState('astar');
   const [constraintMode, setConstraintMode] = useState('balanced');
   const [blockedEdgeIds, setBlockedEdgeIds] = useState(() => new Set());
@@ -20,9 +25,30 @@ export default function App() {
     });
   }, []);
 
-  const primaryResult = useMemo(
-    () =>
-      runShortestPath({
+  const nodeMap = useMemo(
+    () => Object.fromEntries(NODES.map((n) => [n.id, n])),
+    []
+  );
+
+  const hasValidPair = Boolean(startId && endId && startId !== endId);
+
+  const primaryResult = useMemo(() => {
+    if (!hasValidPair) return null;
+    return runShortestPath({
+      nodes: NODES,
+      edges: RAW_EDGES,
+      blockedEdgeIds,
+      startId,
+      endId,
+      algorithm,
+      constraintMode
+    });
+  }, [hasValidPair, blockedEdgeIds, startId, endId, algorithm, constraintMode]);
+
+  const altResult = useMemo(() => {
+    if (!hasValidPair || !primaryResult?.found) return null;
+    return findAlternativeRoute(
+      {
         nodes: NODES,
         edges: RAW_EDGES,
         blockedEdgeIds,
@@ -30,33 +56,16 @@ export default function App() {
         endId,
         algorithm,
         constraintMode
-      }),
-    [blockedEdgeIds, startId, endId, algorithm, constraintMode]
-  );
-
-  const altResult = useMemo(
-    () =>
-      findAlternativeRoute(
-        {
-          nodes: NODES,
-          edges: RAW_EDGES,
-          blockedEdgeIds,
-          startId,
-          endId,
-          algorithm,
-          constraintMode
-        },
-        primaryResult
-      ),
-    [blockedEdgeIds, startId, endId, algorithm, constraintMode, primaryResult]
-  );
+      },
+      primaryResult
+    );
+  }, [hasValidPair, blockedEdgeIds, startId, endId, algorithm, constraintMode, primaryResult]);
 
   const lastStep =
-    primaryResult.steps.length > 0
+    primaryResult?.steps?.length > 0
       ? primaryResult.steps[primaryResult.steps.length - 1]
       : null;
 
-  const nodeMap = useMemo(() => Object.fromEntries(NODES.map((n) => [n.id, n])), []);
   const startName = nodeMap[startId]?.name || startId;
   const endName = nodeMap[endId]?.name || endId;
 
@@ -92,11 +101,21 @@ export default function App() {
               onChange={(e) => setStartId(e.target.value)}
               className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
-              {LANDMARKS.map((n) => (
-                <option key={n.id} value={n.id}>
-                  {n.name}
-                </option>
-              ))}
+              <option value="">Select Origin...</option>
+              <optgroup label="Academic Departments">
+                {DEPARTMENTS.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Hostels & Campus Landmarks">
+                {CAMPUS_LANDMARKS.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.name}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </label>
 
@@ -107,11 +126,21 @@ export default function App() {
               onChange={(e) => setEndId(e.target.value)}
               className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
             >
-              {LANDMARKS.map((n) => (
-                <option key={n.id} value={n.id}>
-                  {n.name}
-                </option>
-              ))}
+              <option value="">Select Destination...</option>
+              <optgroup label="Academic Departments">
+                {DEPARTMENTS.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.name}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Hostels & Campus Landmarks">
+                {CAMPUS_LANDMARKS.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.name}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </label>
 
@@ -158,7 +187,16 @@ export default function App() {
 
         {/* Route & Telemetry Summary Bar */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap justify-between gap-3 text-sm">
-          {primaryResult.found ? (
+          {!startId || !endId ? (
+            <div className="text-slate-400">
+              Select an <span className="text-slate-200 font-medium">Origin</span> and{' '}
+              <span className="text-slate-200 font-medium">Destination</span> to compute the optimal campus route.
+            </div>
+          ) : startId === endId ? (
+            <div className="text-amber-400">
+              Origin and Destination are identical—choose two different locations.
+            </div>
+          ) : primaryResult?.found ? (
             <>
               <div className="font-mono text-emerald-400">
                 {startName} &rarr; {endName} ({primaryResult.pathEdges.length} segments)
