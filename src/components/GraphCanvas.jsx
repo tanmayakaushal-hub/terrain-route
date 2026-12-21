@@ -1,7 +1,7 @@
 // ============================================================================
 // Interactive Leaflet Canvas Map for NIT Hamirpur
-// Supports 24 Campus Landmarks + 14 Academic Departments, Keyless Dark/Streets/
-// Satellite switching, Click-to-Block road closures, and A*/Dijkstra overlays.
+// Supports 24 Campus Landmarks + 13 Academic Departments, Keyless Dark/Streets/
+// Satellite switching, Click-to-Block road closures, and A*/Dijkstra overlays
 // ============================================================================
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
@@ -11,11 +11,12 @@ import { computeEdgeCost } from '../dsa/pathfinder';
 const TILE_LAYERS = {
   dark: {
     label: 'Dark',
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    subdomains: 'abcd',
+    url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    subdomains: 'abc',
     maxNativeZoom: 19,
-    maxZoom: 19
+    maxZoom: 19,
+    className: 'dark-map-tiles'
   },
   streets: {
     label: 'Streets',
@@ -23,7 +24,8 @@ const TILE_LAYERS = {
     attribution: '&copy; OpenStreetMap contributors',
     subdomains: 'abc',
     maxNativeZoom: 19,
-    maxZoom: 19
+    maxZoom: 19,
+    className: ''
   },
   satellite: {
     label: 'Satellite',
@@ -31,14 +33,15 @@ const TILE_LAYERS = {
     attribution: '&copy; Esri World Imagery',
     subdomains: 'abc',
     maxNativeZoom: 17,
-    maxZoom: 19
+    maxZoom: 19,
+    className: ''
   }
 };
 
 function getBaseRoadColor(styleKey) {
   if (styleKey === 'satellite') return '#cbd5e1';
   if (styleKey === 'streets') return '#475569';
-  return '#64748b';
+  return '#94a3b8';
 }
 
 function formatEdgeTooltip(edge, isBlocked, mode) {
@@ -132,7 +135,8 @@ export default function GraphCanvas({
       attribution: cfg.attribution,
       subdomains: cfg.subdomains,
       maxNativeZoom: cfg.maxNativeZoom,
-      maxZoom: cfg.maxZoom
+      maxZoom: cfg.maxZoom,
+      className: cfg.className || ''
     }).addTo(map);
     tileRef.current.bringToBack();
 
@@ -142,7 +146,7 @@ export default function GraphCanvas({
     });
   }, [mapStyle]);
 
-  // 3. Draw static base road network once (zero teardown on route updates)
+  // 3. Draw static base road network once
   useEffect(() => {
     const layer = baseRoadsLayerRef.current;
     const renderer = rendererRef.current;
@@ -253,7 +257,7 @@ export default function GraphCanvas({
     });
   }, [edges, blockedEdgeIds, primaryPath, altPath, constraintMode]);
 
-  // 5. Render explored & frontier road junction dots on Canvas
+  // 5. Render explored & frontier search junction dots on Canvas
   useEffect(() => {
     const layer = searchNodesLayerRef.current;
     const renderer = rendererRef.current;
@@ -264,7 +268,6 @@ export default function GraphCanvas({
 
     const visitedSet = activeStep.visited || new Set();
     const frontierSet = activeStep.frontier || new Set();
-    const currentNodeId = activeStep.currentNode || null;
 
     nodes.forEach((n) => {
       if (n.isLandmark) return;
@@ -272,20 +275,19 @@ export default function GraphCanvas({
       const isFrontier = frontierSet.has(n.id);
       if (!isVisited && !isFrontier) return;
 
-      const isCurrent = n.id === currentNodeId;
       L.circleMarker([n.lat, n.lng], {
         renderer,
-        radius: isCurrent ? 5 : 3,
-        color: isCurrent ? '#fbbf24' : isFrontier ? '#f59e0b' : '#818cf8',
-        fillColor: isCurrent ? '#f59e0b' : isFrontier ? '#f59e0b' : '#6366f1',
-        fillOpacity: 0.75,
+        radius: isFrontier ? 4 : 3,
+        color: isFrontier ? '#fb923c' : '#818cf8',
+        fillColor: isFrontier ? '#f97316' : '#6366f1',
+        fillOpacity: 0.8,
         weight: 1,
         interactive: false
       }).addTo(layer);
     });
   }, [nodes, activeStep]);
 
-  // 6. Render 24 campus landmarks + 14 sky-blue department pins
+  // 6. Render campus landmarks + hover-tooltip sky-blue department pins
   useEffect(() => {
     const layer = landmarksLayerRef.current;
     const renderer = rendererRef.current;
@@ -354,11 +356,11 @@ export default function GraphCanvas({
       {/* Interactive Leaflet Canvas Map Container */}
       <div
         ref={containerRef}
-        className="w-full h-[74vh] min-h-[540px] rounded-xl overflow-hidden z-0"
+        className="w-full h-[70vh] min-h-[500px] rounded-xl overflow-hidden z-0"
       />
 
       {/* Compact Legend */}
-      <div className="flex flex-wrap items-center gap-5 px-2 pt-2.5 text-xs text-slate-400">
+      <div className="flex flex-wrap items-center gap-4 px-2 pt-2.5 text-xs text-slate-400">
         <span className="flex items-center gap-1.5">
           <span className="w-3.5 h-1 bg-emerald-500 inline-block rounded" /> Optimal Path
         </span>

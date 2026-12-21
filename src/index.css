@@ -20,3 +20,11 @@
   border-color: #34d399 !important;
   color: #ffffff !important;
 }
+
+.leaflet-container {
+  background: #0f172a;
+}
+
+.dark-map-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(75%);
+}
