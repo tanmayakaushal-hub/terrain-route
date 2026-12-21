@@ -6,8 +6,14 @@ import {
   DEPARTMENTS,
   RAW_EDGES
 } from './data/campusGraph';
-import { runShortestPath, findAlternativeRoute } from './dsa/pathfinder';
+import {
+  prepareGraph,
+  runShortestPath,
+  findAlternativeRoute,
+  buildStepSnapshot
+} from './dsa/pathfinder';
 import GraphCanvas from './components/GraphCanvas';
+import MetricsComparison from './components/MetricsComparison';
 
 export default function App() {
   const [startId, setStartId] = useState('');
@@ -15,6 +21,13 @@ export default function App() {
   const [algorithm, setAlgorithm] = useState('astar');
   const [constraintMode, setConstraintMode] = useState('balanced');
   const [blockedEdgeIds, setBlockedEdgeIds] = useState(() => new Set());
+
+  const campusGraph = useMemo(() => prepareGraph(NODES, RAW_EDGES), []);
+
+  const nodeMap = useMemo(
+    () => Object.fromEntries(NODES.map((n) => [n.id, n])),
+    []
+  );
 
   const handleToggleEdge = useCallback((edgeId) => {
     setBlockedEdgeIds((prev) => {
@@ -25,32 +38,41 @@ export default function App() {
     });
   }, []);
 
-  const nodeMap = useMemo(
-    () => Object.fromEntries(NODES.map((n) => [n.id, n])),
-    []
-  );
-
   const hasValidPair = Boolean(startId && endId && startId !== endId);
 
-  const primaryResult = useMemo(() => {
+  const astarResult = useMemo(() => {
     if (!hasValidPair) return null;
     return runShortestPath({
-      nodes: NODES,
-      edges: RAW_EDGES,
+      graph: campusGraph,
       blockedEdgeIds,
       startId,
       endId,
-      algorithm,
-      constraintMode
+      algorithm: 'astar',
+      constraintMode,
+      recordSteps: algorithm === 'astar'
     });
-  }, [hasValidPair, blockedEdgeIds, startId, endId, algorithm, constraintMode]);
+  }, [hasValidPair, campusGraph, blockedEdgeIds, startId, endId, algorithm, constraintMode]);
+
+  const dijkstraResult = useMemo(() => {
+    if (!hasValidPair) return null;
+    return runShortestPath({
+      graph: campusGraph,
+      blockedEdgeIds,
+      startId,
+      endId,
+      algorithm: 'dijkstra',
+      constraintMode,
+      recordSteps: algorithm === 'dijkstra'
+    });
+  }, [hasValidPair, campusGraph, blockedEdgeIds, startId, endId, algorithm, constraintMode]);
+
+  const primaryResult = algorithm === 'astar' ? astarResult : dijkstraResult;
 
   const altResult = useMemo(() => {
     if (!hasValidPair || !primaryResult?.found) return null;
     return findAlternativeRoute(
       {
-        nodes: NODES,
-        edges: RAW_EDGES,
+        graph: campusGraph,
         blockedEdgeIds,
         startId,
         endId,
@@ -59,12 +81,12 @@ export default function App() {
       },
       primaryResult
     );
-  }, [hasValidPair, blockedEdgeIds, startId, endId, algorithm, constraintMode, primaryResult]);
+  }, [hasValidPair, campusGraph, blockedEdgeIds, startId, endId, algorithm, constraintMode, primaryResult]);
 
-  const lastStep =
-    primaryResult?.steps?.length > 0
-      ? primaryResult.steps[primaryResult.steps.length - 1]
-      : null;
+  const lastStep = useMemo(() => {
+    const count = primaryResult?.steps?.length || 0;
+    return count > 0 ? buildStepSnapshot(primaryResult.steps, count - 1) : null;
+  }, [primaryResult]);
 
   const startName = nodeMap[startId]?.name || startId;
   const endName = nodeMap[endId]?.name || endId;
@@ -185,12 +207,12 @@ export default function App() {
           constraintMode={constraintMode}
         />
 
-        {/* Route & Telemetry Summary Bar */}
+        {/* Route Summary Bar */}
         <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap justify-between gap-3 text-sm">
           {!startId || !endId ? (
             <div className="text-slate-400">
               Select an <span className="text-slate-200 font-medium">Origin</span> and{' '}
-              <span className="text-slate-200 font-medium">Destination</span> to compute the optimal campus route.
+              <span className="text-slate-200 font-medium">Destination</span> to compute and benchmark the optimal campus route.
             </div>
           ) : startId === endId ? (
             <div className="text-amber-400">
@@ -205,8 +227,11 @@ export default function App() {
                 <span>Dist: {primaryResult.totalDistance}m</span>
                 <span>Climb: +{primaryResult.totalClimb}m</span>
                 <span>Cost: {primaryResult.totalCost}</span>
-                <span>Junctions Popped: {primaryResult.metrics.nodesPopped}</span>
-                <span>Heap Ops: {primaryResult.metrics.heapSwaps}</span>
+                {altResult && (
+                  <span className="text-cyan-400">
+                    Detour: {altResult.totalDistance}m (Cost {altResult.totalCost})
+                  </span>
+                )}
               </div>
             </>
           ) : (
@@ -215,6 +240,15 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {/* Live A* vs. Dijkstra Benchmark Table */}
+        {hasValidPair && (
+          <MetricsComparison
+            astarResult={astarResult}
+            dijkstraResult={dijkstraResult}
+            activeAlgorithm={algorithm}
+          />
+        )}
       </div>
     </div>
   );

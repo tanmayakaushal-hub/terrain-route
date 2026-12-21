@@ -1,11 +1,18 @@
+// ============================================================================
+// Custom Binary Min-Heap Priority Queue with Operation Telemetry
+// O(log V) push/pop 
+// ============================================================================
 export class MinHeap {
-  constructor() {
+  constructor(compareFn = (a, b) => a.priority - b.priority) {
     this.heap = [];
-    // Tracks internal tree-rebalancing comparisons/swaps for live benchmarking
-    this.operations = 0;
+    this.compare = compareFn;
+    this.swaps = 0;
+    this.pushes = 0;
+    this.pops = 0;
+    this.maxSize = 0;
   }
 
-  size() {
+  get size() {
     return this.heap.length;
   }
 
@@ -13,80 +20,70 @@ export class MinHeap {
     return this.heap.length === 0;
   }
 
-  peek() {
-    return this.heap.length > 0 ? this.heap[0] : null;
-  }
-
-  /**
-   * Inserts { id, priority } into the heap in O(log V) time.
-   * Appends at the bottom-right of the complete binary tree, then bubbles up.
-   */
   push(item) {
     this.heap.push(item);
-    this.bubbleUp(this.heap.length - 1);
+    this.pushes++;
+    if (this.heap.length > this.maxSize) {
+      this.maxSize = this.heap.length;
+    }
+    this.#bubbleUp(this.heap.length - 1);
   }
 
-  /**
-   * Extracts and returns the element with the smallest priority in O(log V) time.
-   * Moves the last leaf to the root, then sinks down to restore heap invariant.
-   */
   pop() {
     if (this.heap.length === 0) return null;
-    if (this.heap.length === 1) {
-      this.operations++;
-      return this.heap.pop();
-    }
+    this.pops++;
+    if (this.heap.length === 1) return this.heap.pop();
 
     const min = this.heap[0];
     this.heap[0] = this.heap.pop();
-    this.sinkDown(0);
+    this.#bubbleDown(0);
     return min;
   }
 
-  /**
-   * Restores the Min-Heap invariant upward from index `idx`:
-   * parent.priority <= child.priority
-   */
-  bubbleUp(idx) {
-    while (idx > 0) {
-      this.operations++;
-      const parentIdx = Math.floor((idx - 1) / 2);
-
-      if (this.heap[idx].priority >= this.heap[parentIdx].priority) {
+  #bubbleUp(index) {
+    let i = index;
+    while (i > 0) {
+      const parent = Math.floor((i - 1) / 2);
+      if (this.compare(this.heap[i], this.heap[parent]) < 0) {
+        this.#swap(i, parent);
+        i = parent;
+      } else {
         break;
       }
-
-      [this.heap[idx], this.heap[parentIdx]] = [this.heap[parentIdx], this.heap[idx]];
-      idx = parentIdx;
     }
   }
 
-  /**
-   * Restores the Min-Heap invariant downward from index `idx`:
-   * swaps with the smaller of the two children until both children are >= current.
-   */
-  sinkDown(idx) {
-    const length = this.heap.length;
+  #bubbleDown(index) {
+    let i = index;
+    const n = this.heap.length;
 
     while (true) {
-      this.operations++;
-      let smallest = idx;
-      const left = 2 * idx + 1;
-      const right = 2 * idx + 2;
+      const left = 2 * i + 1;
+      const right = 2 * i + 2;
+      let smallest = i;
 
-      if (left < length && this.heap[left].priority < this.heap[smallest].priority) {
+      if (left < n && this.compare(this.heap[left], this.heap[smallest]) < 0) {
         smallest = left;
       }
-      if (right < length && this.heap[right].priority < this.heap[smallest].priority) {
+      if (right < n && this.compare(this.heap[right], this.heap[smallest]) < 0) {
         smallest = right;
       }
 
-      if (smallest === idx) {
+      if (smallest !== i) {
+        this.#swap(i, smallest);
+        i = smallest;
+      } else {
         break;
       }
-
-      [this.heap[idx], this.heap[smallest]] = [this.heap[smallest], this.heap[idx]];
-      idx = smallest;
     }
   }
+
+  #swap(i, j) {
+    const tmp = this.heap[i];
+    this.heap[i] = this.heap[j];
+    this.heap[j] = tmp;
+    this.swaps++;
+  }
 }
+
+export default MinHeap;

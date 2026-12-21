@@ -1,186 +1,286 @@
 // ============================================================================
-// Multi-Constraint Pathfinding Engine (Dijkstra, A*, & Detour Solver)
-// Runs on the real OpenStreetMap NIT Hamirpur road network using MinHeap.
+// Multi-Objective Geospatial Pathfinding Engine (A* + Dijkstra + Detours)
+// Precomputed adjacency graph + telemetry + lightweight step deltas
 // ============================================================================
 import { MinHeap } from './MinHeap';
 import { haversineDistance } from '../data/campusGraph';
 
-export function computeEdgeCost(edge, mode) {
-  switch (mode) {
+/**
+ * Computes scalar edge cost under the active optimization mode.
+ * Every mode guarantees cost >= edge.distance so straight-line Haversine
+ * distance remains strictly admissible for A*.
+ */
+export function computeEdgeCost(edge, constraintMode = 'balanced') {
+  const dist = edge.distance || 0;
+  const climb = edge.climb || 0;
+  const crowd = edge.crowd ?? 3;
+  const stairsPenalty = edge.highway === 'steps' ? 40 : 0;
+
+  switch (constraintMode) {
     case 'distance':
-      return edge.distance;
+      return Math.round(dist);
     case 'effort':
-      return Math.round(edge.distance + edge.climb * 4.5);
+      return Math.round(dist + climb * 14 + stairsPenalty);
     case 'crowd':
-      return Math.round(edge.distance * (1 + (edge.crowd - 1) * 0.18));
+      return Math.round(dist * (1 + crowd * 0.14));
     case 'balanced':
     default:
-      return Math.round(edge.distance + edge.climb * 2.2 + edge.crowd * 12);
+      return Math.round(dist + climb * 7 + stairsPenalty * 0.5 + dist * crowd * 0.05);
   }
 }
 
-export function computeHeuristic(nodeA, nodeB, mode) {
-  const meters = haversineDistance(nodeA, nodeB);
-  const scale = mode === 'crowd' ? 0.95 : 1.0;
-  return Math.round(meters * scale);
+/**
+ * Precomputes lookup map and undirected adjacency list once per campus graph.
+ */
+export function prepareGraph(nodes, edges) {
+  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+  const adj = new Map();
+
+  for (const n of nodes) {
+    adj.set(n.id, []);
+  }
+
+  for (const edge of edges) {
+    if (adj.has(edge.from) && adj.has(edge.to)) {
+      adj.get(edge.from).push({ to: edge.to, edge });
+      adj.get(edge.to).push({ to: edge.from, edge });
+    }
+  }
+
+  return { nodeMap, adj };
+}
+
+/**
+ * Reconstructs { visited, frontier, currentNode, meta } for any step index.
+ */
+export function buildStepSnapshot(steps, stepIndex) {
+  if (!steps || steps.length === 0 || stepIndex < 0) return null;
+
+  const clamped = Math.min(stepIndex, steps.length - 1);
+  const visited = new Set();
+  const frontier = new Set();
+
+  for (let i = 0; i <= clamped; i++) {
+    const s = steps[i];
+    visited.add(s.currentNode);
+    frontier.delete(s.currentNode);
+
+    for (const neighborId of s.addedToFrontier) {
+      if (!visited.has(neighborId)) {
+        frontier.add(neighborId);
+      }
+    }
+  }
+
+  const active = steps[clamped];
+  return {
+    visited,
+    frontier,
+    currentNode: active.currentNode,
+    meta: active,
+    index: clamped,
+    total: steps.length
+  };
 }
 
 export function runShortestPath({
   nodes,
   edges,
-  blockedEdgeIds,
+  graph,
+  blockedEdgeIds = new Set(),
   startId,
   endId,
   algorithm = 'astar',
-  constraintMode = 'balanced'
+  constraintMode = 'balanced',
+  recordSteps = true,
+  penalizedEdgeIds = null,
+  penaltyFactor = 3.2
 }) {
-  const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
-  const edgeMap = Object.fromEntries(edges.map((e) => [e.id, e]));
-  const adj = Object.fromEntries(nodes.map((n) => [n.id, []]));
+  const { nodeMap, adj } = graph || prepareGraph(nodes, edges);
 
-  edges.forEach((edge) => {
-    if (blockedEdgeIds.has(edge.id)) return;
-    const cost = computeEdgeCost(edge, constraintMode);
-    adj[edge.from].push({ to: edge.to, edge, cost });
-    adj[edge.to].push({ to: edge.from, edge, cost });
-  });
+  const emptyMetrics = {
+    nodesPopped: 0,
+    edgesRelaxed: 0,
+    heapSwaps: 0,
+    heapPushes: 0,
+    heapPops: 0,
+    maxFrontierSize: 0,
+    runtimeMs: 0
+  };
 
-  const gScore = {};
-  const fScore = {};
-  const cameFrom = {};
-  const cameFromEdge = {};
-  const visited = new Set();
-  const frontierSet = new Set([startId]);
+  if (!startId || !endId || !nodeMap.has(startId) || !nodeMap.has(endId)) {
+    return {
+      found: false,
+      algorithm,
+      constraintMode,
+      pathNodes: [],
+      pathEdges: [],
+      totalDistance: 0,
+      totalClimb: 0,
+      totalCost: 0,
+      steps: [],
+      metrics: emptyMetrics
+    };
+  }
 
-  nodes.forEach((n) => {
-    gScore[n.id] = Infinity;
-    fScore[n.id] = Infinity;
-  });
+  const t0 = performance.now();
+  const endNode = nodeMap.get(endId);
 
-  gScore[startId] = 0;
-  fScore[startId] =
-    algorithm === 'astar'
-      ? computeHeuristic(nodeMap[startId], nodeMap[endId], constraintMode)
-      : 0;
+  const heuristic = (nodeId) => {
+    if (algorithm !== 'astar') return 0;
+    const node = nodeMap.get(nodeId);
+    // Subtract 1m tolerance so integer rounding never breaks admissibility
+    return Math.max(0, haversineDistance(node, endNode) - 1);
+  };
 
-  const pq = new MinHeap();
-  pq.push({ id: startId, priority: fScore[startId] });
-
+  const pq = new MinHeap((a, b) => a.f - b.f || a.g - b.g);
+  const dist = new Map([[startId, 0]]);
+  const prev = new Map();
+  const settled = new Set();
   const steps = [];
-  let maxFrontierSize = 1;
-  let relaxations = 0;
+
+  let nodesPopped = 0;
+  let edgesRelaxed = 0;
+
+  const h0 = heuristic(startId);
+  pq.push({ id: startId, g: 0, h: h0, f: h0 });
 
   while (!pq.isEmpty()) {
-    maxFrontierSize = Math.max(maxFrontierSize, pq.size());
     const current = pq.pop();
-    const u = current.id;
+    const { id: u, g: gU, h: hU, f: fU } = current;
 
-    if (visited.has(u)) continue;
-    visited.add(u);
-    frontierSet.delete(u);
-
-    const relaxedEdgesThisStep = [];
+    if (settled.has(u)) continue;
+    settled.add(u);
+    nodesPopped++;
 
     if (u === endId) {
-      steps.push({
-        currentNode: u,
-        visited: new Set(visited),
-        frontier: new Set(frontierSet),
-        relaxedEdges: [],
-        gScore: { ...gScore },
-        note: `Target ${nodeMap[endId].name} settled with optimal cost ${gScore[endId]}.`
-      });
+      if (recordSteps) {
+        steps.push({
+          step: steps.length,
+          currentNode: u,
+          gScore: Math.round(gU),
+          hScore: Math.round(hU),
+          fScore: Math.round(fU),
+          addedToFrontier: [],
+          relaxedCount: 0,
+          reachedGoal: true
+        });
+      }
       break;
     }
 
-    for (const neighbor of adj[u]) {
-      const { to: v, edge, cost } = neighbor;
-      if (visited.has(v)) continue;
+    const addedToFrontier = [];
+    let relaxedCount = 0;
 
-      relaxations++;
-      const tentativeG = gScore[u] + cost;
-      if (tentativeG < gScore[v]) {
-        gScore[v] = tentativeG;
-        cameFrom[v] = u;
-        cameFromEdge[v] = edge.id;
-        const h =
-          algorithm === 'astar'
-            ? computeHeuristic(nodeMap[v], nodeMap[endId], constraintMode)
-            : 0;
-        fScore[v] = tentativeG + h;
-        pq.push({ id: v, priority: fScore[v] });
-        frontierSet.add(v);
-        relaxedEdgesThisStep.push(edge.id);
+    for (const { to: v, edge } of adj.get(u) || []) {
+      if (blockedEdgeIds.has(edge.id) || settled.has(v)) continue;
+
+      let weight = computeEdgeCost(edge, constraintMode);
+      if (
+        penalizedEdgeIds &&
+        edge.highway !== 'access' &&
+        penalizedEdgeIds.has(edge.id)
+      ) {
+        weight = Math.round(weight * penaltyFactor);
+      }
+
+      const tentativeG = gU + weight;
+      if (tentativeG < (dist.get(v) ?? Infinity)) {
+        dist.set(v, tentativeG);
+        prev.set(v, { from: u, edge });
+        const hV = heuristic(v);
+        pq.push({ id: v, g: tentativeG, h: hV, f: tentativeG + hV });
+        edgesRelaxed++;
+        relaxedCount++;
+        if (recordSteps) {
+          addedToFrontier.push(v);
+        }
       }
     }
 
-    steps.push({
-      currentNode: u,
-      visited: new Set(visited),
-      frontier: new Set(frontierSet),
-      relaxedEdges: relaxedEdgesThisStep,
-      gScore: { ...gScore },
-      note: `Settled ${nodeMap[u].name} (g=${gScore[u]}). Relaxed ${relaxedEdgesThisStep.length} edge(s).`
-    });
+    if (recordSteps) {
+      steps.push({
+        step: steps.length,
+        currentNode: u,
+        gScore: Math.round(gU),
+        hScore: Math.round(hU),
+        fScore: Math.round(fU),
+        addedToFrontier,
+        relaxedCount,
+        reachedGoal: false
+      });
+    }
   }
+
+  const runtimeMs = Number((performance.now() - t0).toFixed(2));
+  const found = settled.has(endId);
 
   const pathNodes = [];
   const pathEdges = [];
   let totalDistance = 0;
   let totalClimb = 0;
-  let totalCrowd = 0;
+  let totalCost = 0;
 
-  if (gScore[endId] !== Infinity) {
+  if (found) {
     let curr = endId;
-    while (curr) {
-      pathNodes.unshift(curr);
-      const eId = cameFromEdge[curr];
-      if (eId) {
-        pathEdges.unshift(eId);
-        const edgeObj = edgeMap[eId];
-        if (edgeObj) {
-          totalDistance += edgeObj.distance;
-          totalClimb += edgeObj.climb;
-          totalCrowd += edgeObj.crowd;
-        }
-      }
-      curr = cameFrom[curr];
+    while (curr !== undefined) {
+      pathNodes.push(curr);
+      const link = prev.get(curr);
+      if (!link) break;
+      pathEdges.push(link.edge.id);
+      totalDistance += link.edge.distance || 0;
+      totalClimb += link.edge.climb || 0;
+      totalCost += computeEdgeCost(link.edge, constraintMode);
+      curr = link.from;
     }
+    pathNodes.reverse();
+    pathEdges.reverse();
   }
 
   return {
-    found: gScore[endId] !== Infinity,
+    found,
+    algorithm,
+    constraintMode,
     pathNodes,
     pathEdges,
-    totalCost: gScore[endId],
-    totalDistance,
-    totalClimb,
-    avgCrowd: pathEdges.length ? (totalCrowd / pathEdges.length).toFixed(1) : '0.0',
+    totalDistance: Math.round(totalDistance),
+    totalClimb: Math.round(totalClimb),
+    totalCost: Math.round(totalCost),
     steps,
     metrics: {
-      nodesPopped: visited.size,
-      edgeRelaxations: relaxations,
-      heapSwaps: pq.operations,
-      peakHeapSize: maxFrontierSize
+      nodesPopped,
+      edgesRelaxed,
+      heapSwaps: pq.swaps,
+      heapPushes: pq.pushes,
+      heapPops: pq.pops,
+      maxFrontierSize: pq.maxSize,
+      runtimeMs
     }
   };
 }
 
+/**
+ * Computes a realistic 2nd-best backup corridor by soft-penalizing the
+ * primary route's non-access segments and re-running pathfinding.
+ */
 export function findAlternativeRoute(params, primaryResult) {
-  if (!primaryResult.found || primaryResult.pathEdges.length === 0) return null;
-  let bestAlt = null;
-
-  for (const edgeIdToSkip of primaryResult.pathEdges) {
-    // Only test blocking real road segments (skip short building entrance connectors)
-    if (edgeIdToSkip.startsWith('A')) continue;
-    const tempBlocked = new Set(params.blockedEdgeIds);
-    tempBlocked.add(edgeIdToSkip);
-    const candidate = runShortestPath({ ...params, blockedEdgeIds: tempBlocked });
-    if (candidate.found) {
-      if (!bestAlt || candidate.totalCost < bestAlt.totalCost) {
-        bestAlt = { ...candidate, bypassedEdgeId: edgeIdToSkip };
-      }
-    }
+  if (!primaryResult?.found || primaryResult.pathEdges.length === 0) {
+    return null;
   }
-  return bestAlt;
+
+  const penalizedEdgeIds = new Set(primaryResult.pathEdges);
+  const alt = runShortestPath({
+    ...params,
+    recordSteps: false,
+    penalizedEdgeIds,
+    penaltyFactor: 3.2
+  });
+
+  if (!alt.found) return null;
+
+  const isIdentical =
+    alt.pathEdges.length === primaryResult.pathEdges.length &&
+    alt.pathEdges.every((id, idx) => id === primaryResult.pathEdges[idx]);
+
+  return isIdentical ? null : alt;
 }
