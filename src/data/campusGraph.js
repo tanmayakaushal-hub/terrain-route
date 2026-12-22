@@ -297,9 +297,10 @@ export const LANDMARKS = [...CAMPUS_LANDMARKS, ...DEPARTMENTS];
 const CUSTOM_CAMPUS_PATHS = [
   { id: 'C1', from: 'G2', to: 'FP', highway: 'service', crowd: 6 },
   { id: 'C2', from: 'FP', to: 'HMD', highway: 'service', crowd: 5 },
-  { id: 'C3', from: 'HMD', to: 'HMG', highway: 'footway', crowd: 4 },
-  { id: 'C4', from: 'HMG', to: 'UDY', highway: 'footway', crowd: 4 },
-  { id: 'C5', from: 'FP', to: 'UDY', highway: 'service', crowd: 5 }
+  { id: 'C3', from: 'HMD', to: 'HMG', highway: 'service', crowd: 4 },
+  { id: 'C4', from: 'HMG', to: 'UDY', highway: 'service', crowd: 4 },
+  { id: 'C5', from: 'FP', to: 'UDY', highway: 'service', crowd: 5 },
+  { id: 'C6', from: 'MSE', to: 'HSS', highway: 'access', crowd: 4 }
 ];
 
 const nodeLookup = new Map(NODES.map((n) => [n.id, n]));
