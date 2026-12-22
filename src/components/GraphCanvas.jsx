@@ -76,7 +76,7 @@ export default function GraphCanvas({
   const constraintModeRef = useRef(constraintMode);
   const mapStyleRef = useRef('streets');
 
-  const [mapStyle, setMapStyle] = useState('street');
+  const [mapStyle, setMapStyle] = useState('streets');
 
   useEffect(() => {
     onToggleEdgeRef.current = onToggleEdge;
