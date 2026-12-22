@@ -19,7 +19,7 @@ const TILE_LAYERS = {
     className: 'dark-map-tiles'
   },
   streets: {
-    label: 'Streets',
+    label: 'Light',
     url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     attribution: '&copy; OpenStreetMap contributors',
     subdomains: 'abc',
@@ -335,7 +335,7 @@ export default function GraphCanvas({
   }, [nodes, startId, endId]);
 
   return (
-    <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-2 overflow-hidden shadow-xl">
+    <div className="relative bg-[#FFFDF9] border border-[#E6DCCE] rounded-2xl p-2 overflow-hidden shadow-sm">
       {/* Map Style Switcher */}
       <div className="absolute top-4 right-4 z-[1000] flex bg-slate-950/90 backdrop-blur border border-slate-700 rounded-lg p-1 gap-1">
         {Object.entries(TILE_LAYERS).map(([key, cfg]) => (
@@ -360,7 +360,7 @@ export default function GraphCanvas({
       />
 
       {/* Compact Legend */}
-      <div className="flex flex-wrap items-center gap-4 px-2 pt-2.5 text-xs text-slate-400">
+      <div className="flex flex-wrap items-center gap-4 px-2 pt-2.5 text-xs text-[#6E6155]">
         <span className="flex items-center gap-1.5">
           <span className="w-3.5 h-1 bg-emerald-500 inline-block rounded" /> Optimal Path
         </span>

@@ -92,36 +92,36 @@ export default function App() {
   const endName = nodeMap[endId]?.name || endId;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-3 py-3 md:px-5 md:py-4 font-sans">
-      <div className="max-w-[1600px] mx-auto space-y-3">
+    <div className="min-h-screen bg-[#FAF6F0] text-[#2C241E] px-3 py-4 md:px-6 md:py-5 font-sans">
+      <div className="max-w-[1600px] mx-auto space-y-3.5">
         {/* Compact Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold text-white flex items-center gap-2">
-              <Route className="w-5 h-5 text-emerald-400" />
+            <h1 className="text-xl font-bold text-[#2C241E] tracking-tight flex items-center gap-2">
+              <Route className="w-5 h-5 text-[#2F6F4E]" />
               TerrainRoute — NIT Hamirpur
             </h1>
-            <span className="hidden lg:inline text-xs text-slate-400">
+            <span className="hidden lg:inline text-xs text-[#7A6C5E]">
               Real OpenStreetMap road network ({NODES.length} vertices, {RAW_EDGES.length} road segments)
             </span>
           </div>
 
           <button
             onClick={() => setBlockedEdgeIds(new Set())}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FFFDF9] border border-[#DDD0BE] text-xs font-medium text-[#4A3F35] hover:bg-[#F4EDE2] shadow-xs cursor-pointer transition"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset Blocks ({blockedEdgeIds.size})
+            <RotateCcw className="w-3.5 h-3.5 text-[#8A7562]" /> Reset Blocks ({blockedEdgeIds.size})
           </button>
         </header>
 
         {/* Controls Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3">
-          <label className="text-xs text-slate-400 space-y-1">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-[#FFFDF9] border border-[#E6DCCE] rounded-2xl p-3.5 shadow-xs">
+          <label className="text-xs font-medium text-[#6E6155] space-y-1.5">
             <span>Origin</span>
             <select
               value={startId}
               onChange={(e) => setStartId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
+              className="w-full bg-[#FAF6F0] border border-[#DDD0BE] rounded-xl px-3 py-2 text-sm text-[#2C241E] focus:outline-none focus:border-[#2F6F4E] transition"
             >
               <option value="">Select Origin...</option>
               <optgroup label="Academic Departments">
@@ -141,12 +141,12 @@ export default function App() {
             </select>
           </label>
 
-          <label className="text-xs text-slate-400 space-y-1">
+          <label className="text-xs font-medium text-[#6E6155] space-y-1.5">
             <span>Destination</span>
             <select
               value={endId}
               onChange={(e) => setEndId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
+              className="w-full bg-[#FAF6F0] border border-[#DDD0BE] rounded-xl px-3 py-2 text-sm text-[#2C241E] focus:outline-none focus:border-[#2F6F4E] transition"
             >
               <option value="">Select Destination...</option>
               <optgroup label="Academic Departments">
@@ -166,24 +166,24 @@ export default function App() {
             </select>
           </label>
 
-          <label className="text-xs text-slate-400 space-y-1">
+          <label className="text-xs font-medium text-[#6E6155] space-y-1.5">
             <span>Algorithm</span>
             <select
               value={algorithm}
               onChange={(e) => setAlgorithm(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
+              className="w-full bg-[#FAF6F0] border border-[#DDD0BE] rounded-xl px-3 py-2 text-sm text-[#2C241E] focus:outline-none focus:border-[#2F6F4E] transition"
             >
               <option value="astar">A* Heuristic Search</option>
               <option value="dijkstra">Dijkstra&apos;s Algorithm</option>
             </select>
           </label>
 
-          <label className="text-xs text-slate-400 space-y-1">
+          <label className="text-xs font-medium text-[#6E6155] space-y-1.5">
             <span>Optimization Mode</span>
             <select
               value={constraintMode}
               onChange={(e) => setConstraintMode(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white"
+              className="w-full bg-[#FAF6F0] border border-[#DDD0BE] rounded-xl px-3 py-2 text-sm text-[#2C241E] focus:outline-none focus:border-[#2F6F4E] transition"
             >
               <option value="balanced">Balanced (All 3)</option>
               <option value="distance">Shortest Distance</option>
@@ -193,7 +193,7 @@ export default function App() {
           </label>
         </div>
 
-        {/* Real Interactive Leaflet Map */}
+        {/* Real Interactive Leaflet Map (Untouched) */}
         <GraphCanvas
           nodes={NODES}
           edges={RAW_EDGES}
@@ -208,34 +208,34 @@ export default function App() {
         />
 
         {/* Route Summary Bar */}
-        <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap justify-between gap-3 text-sm">
+        <div className="bg-[#FFFDF9] border border-[#E6DCCE] rounded-2xl px-4 py-3.5 flex flex-wrap justify-between gap-3 text-sm shadow-xs">
           {!startId || !endId ? (
-            <div className="text-slate-400">
-              Select an <span className="text-slate-200 font-medium">Origin</span> and{' '}
-              <span className="text-slate-200 font-medium">Destination</span> to compute and benchmark the optimal campus route.
+            <div className="text-[#6E6155]">
+              Select an <span className="text-[#2C241E] font-medium">Origin</span> and{' '}
+              <span className="text-[#2C241E] font-medium">Destination</span> to compute and benchmark the optimal campus route.
             </div>
           ) : startId === endId ? (
-            <div className="text-amber-400">
+            <div className="text-[#B45309] font-medium">
               Origin and Destination are identical—choose two different locations.
             </div>
           ) : primaryResult?.found ? (
             <>
-              <div className="font-mono text-emerald-400">
+              <div className="font-mono text-[#2F6F4E] font-semibold">
                 {startName} &rarr; {endName} ({primaryResult.pathEdges.length} segments)
               </div>
-              <div className="text-slate-300 font-mono text-xs flex flex-wrap items-center gap-4">
+              <div className="text-[#5C5046] font-mono text-xs flex flex-wrap items-center gap-4">
                 <span>Dist: {primaryResult.totalDistance}m</span>
                 <span>Climb: +{primaryResult.totalClimb}m</span>
                 <span>Cost: {primaryResult.totalCost}</span>
                 {altResult && (
-                  <span className="text-cyan-400">
+                  <span className="text-[#0E7490] font-medium">
                     Detour: {altResult.totalDistance}m (Cost {altResult.totalCost})
                   </span>
                 )}
               </div>
             </>
           ) : (
-            <div className="text-red-400 font-medium">
+            <div className="text-[#B91C1C] font-medium">
               No valid path exists—click a red blocked road on the map to reopen it.
             </div>
           )}
