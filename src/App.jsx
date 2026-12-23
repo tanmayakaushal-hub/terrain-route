@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Route, RotateCcw } from 'lucide-react';
+import { Route, RotateCcw, Clock } from 'lucide-react';
 import {
   NODES,
   CAMPUS_LANDMARKS,
@@ -10,14 +10,25 @@ import {
   prepareGraph,
   runShortestPath,
   findAlternativeRoute,
-  buildStepSnapshot
+  buildStepSnapshot,
+  estimateWalkingTime
 } from './dsa/pathfinder';
 import GraphCanvas from './components/GraphCanvas';
 import MetricsComparison from './components/MetricsComparison';
 
+const DEFAULT_START_ID =
+  CAMPUS_LANDMARKS.find((n) => n.id === 'HMD' || /himadri/i.test(n.name))?.id ||
+  CAMPUS_LANDMARKS[0]?.id ||
+  '';
+
+const DEFAULT_END_ID =
+  DEPARTMENTS.find((n) => n.id === 'CSE' || /computer science/i.test(n.name))?.id ||
+  DEPARTMENTS[0]?.id ||
+  '';
+
 export default function App() {
-  const [startId, setStartId] = useState('');
-  const [endId, setEndId] = useState('');
+  const [startId, setStartId] = useState(DEFAULT_START_ID);
+  const [endId, setEndId] = useState(DEFAULT_END_ID);
   const [algorithm, setAlgorithm] = useState('astar');
   const [constraintMode, setConstraintMode] = useState('balanced');
   const [blockedEdgeIds, setBlockedEdgeIds] = useState(() => new Set());
@@ -26,6 +37,11 @@ export default function App() {
 
   const nodeMap = useMemo(
     () => Object.fromEntries(NODES.map((n) => [n.id, n])),
+    []
+  );
+
+  const edgeMap = useMemo(
+    () => Object.fromEntries(RAW_EDGES.map((e) => [e.id, e])),
     []
   );
 
@@ -82,6 +98,16 @@ export default function App() {
       primaryResult
     );
   }, [hasValidPair, campusGraph, blockedEdgeIds, startId, endId, algorithm, constraintMode, primaryResult]);
+
+  const primaryWalkTime = useMemo(() => {
+    if (!primaryResult?.found) return null;
+    return estimateWalkingTime(primaryResult.pathEdges, edgeMap, nodeMap, startId);
+  }, [primaryResult, edgeMap, nodeMap, startId]);
+
+  const altWalkTime = useMemo(() => {
+    if (!altResult?.found) return null;
+    return estimateWalkingTime(altResult.pathEdges, edgeMap, nodeMap, startId);
+  }, [altResult, edgeMap, nodeMap, startId]);
 
   const lastStep = useMemo(() => {
     const count = primaryResult?.steps?.length || 0;
@@ -193,7 +219,7 @@ export default function App() {
           </label>
         </div>
 
-        {/* Real Interactive Leaflet Map (Untouched) */}
+        {/* Real Interactive Leaflet Map */}
         <GraphCanvas
           nodes={NODES}
           edges={RAW_EDGES}
@@ -208,7 +234,7 @@ export default function App() {
         />
 
         {/* Route Summary Bar */}
-        <div className="bg-[#FFFDF9] border border-[#E6DCCE] rounded-2xl px-4 py-3.5 flex flex-wrap justify-between gap-3 text-sm shadow-xs">
+        <div className="bg-[#FFFDF9] border border-[#E6DCCE] rounded-2xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm shadow-xs">
           {!startId || !endId ? (
             <div className="text-[#6E6155]">
               Select an <span className="text-[#2C241E] font-medium">Origin</span> and{' '}
@@ -220,16 +246,29 @@ export default function App() {
             </div>
           ) : primaryResult?.found ? (
             <>
-              <div className="font-mono text-[#2F6F4E] font-semibold">
-                {startName} &rarr; {endName} ({primaryResult.pathEdges.length} segments)
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-[#2F6F4E] font-semibold">
+                  {startName} &rarr; {endName} ({primaryResult.pathEdges.length} segments)
+                </span>
+                {primaryWalkTime && (
+                  <span
+                    title="Slope-adjusted walking ETA (Tobler's Hiking Function)"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#2F6F4E] bg-[#2F6F4E]/10 border border-[#2F6F4E]/25 rounded-full px-2.5 py-0.5"
+                  >
+                    <Clock className="w-3.5 h-3.5" />
+                    {primaryWalkTime.label} walk
+                  </span>
+                )}
               </div>
+
               <div className="text-[#5C5046] font-mono text-xs flex flex-wrap items-center gap-4">
                 <span>Dist: {primaryResult.totalDistance}m</span>
                 <span>Climb: +{primaryResult.totalClimb}m</span>
                 <span>Cost: {primaryResult.totalCost}</span>
                 {altResult && (
                   <span className="text-[#0E7490] font-medium">
-                    Detour: {altResult.totalDistance}m (Cost {altResult.totalCost})
+                    Detour: {altResult.totalDistance}m
+                    {altWalkTime ? ` (${altWalkTime.label})` : ''} • Cost {altResult.totalCost}
                   </span>
                 )}
               </div>

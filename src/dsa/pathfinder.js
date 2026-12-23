@@ -284,3 +284,50 @@ export function findAlternativeRoute(params, primaryResult) {
 
   return isIdentical ? null : alt;
 }
+
+/**
+ * Estimates slope-adjusted walking time using Tobler's Hiking Function:
+ * W(s) = 6 * exp(-3.5 * |s + 0.05|) km/h, where s = deltaHeight / distance.
+ */
+export function estimateWalkingTime(pathEdges, edgeMap, nodeMap, startId) {
+  if (!pathEdges?.length || !startId) {
+    return { seconds: 0, minutes: 0, label: '0 min' };
+  }
+
+  let currentId = startId;
+  let totalSeconds = 0;
+
+  for (const edgeId of pathEdges) {
+    const edge = edgeMap[edgeId];
+    if (!edge || !edge.distance) continue;
+
+    const u = edge.from ?? edge.u;
+    const v = edge.to ?? edge.v;
+    const nextId = currentId === u ? v : currentId === v ? u : v;
+
+    const startElev = nodeMap[currentId]?.elevation;
+    const endElev = nodeMap[nextId]?.elevation;
+
+    const deltaH =
+      typeof startElev === 'number' && typeof endElev === 'number'
+        ? endElev - startElev
+        : edge.climb || 0;
+
+    const slope = deltaH / Math.max(edge.distance, 1);
+    let speedKmh = 6 * Math.exp(-3.5 * Math.abs(slope + 0.05));
+
+    if (edge.highway === 'steps') {
+      speedKmh *= 0.85;
+    }
+
+    const speedMs = Math.max(speedKmh / 3.6, 0.35);
+    totalSeconds += edge.distance / speedMs;
+    currentId = nextId;
+  }
+
+  const roundedSeconds = Math.round(totalSeconds);
+  const minutes = Math.max(1, Math.round(roundedSeconds / 60));
+  const label = roundedSeconds < 60 ? '< 1 min' : `~${minutes} min`;
+
+  return { seconds: roundedSeconds, minutes, label };
+}
