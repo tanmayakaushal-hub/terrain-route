@@ -102,7 +102,8 @@ const RAW_DEPARTMENTS = [
     perpendicularRoadAnchor: ADMIN_CENTRAL_ROAD_ANCHOR
   },
   { id: 'DOMS', name: 'Management Studies (DoMS)', lat: 31.708240, lng: 76.527780 },
-  { id: 'CES', name: 'Centre for Energy Studies (CES)', lat: 31.709138, lng: 76.526422 }
+  { id: 'CES', name: 'Centre for Energy Studies (CES)', lat: 31.709138, lng: 76.526422 },
+  { id: 'OLH', name: 'OLH', lat: 31.707556, lng: 76.526528 , elevation: 900, isLandmark: true },
 ];
 
 const osmNodeMap = new Map(osmData.nodes.map((n) => [n.id, n]));
