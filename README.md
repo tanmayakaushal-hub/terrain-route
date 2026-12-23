@@ -1,4 +1,6 @@
 # TerrainRoute
+<img width="1447" height="780" alt="preview1" src="https://github.com/user-attachments/assets/979ebf63-5949-4f63-8749-f643a69cba31" />
+<img width="1455" height="397" alt="preview2" src="https://github.com/user-attachments/assets/b70985a5-965d-4ea9-a7f7-1c4615018965" />
 
 A campus route finder for **NIT Hamirpur** that factors in elevation, crowd levels, and blocked roads—not just shortest distance. I built this to take A* and Dijkstra off textbook grids and run them on real OpenStreetMap road data with actual terrain elevation.
 
@@ -49,3 +51,12 @@ To re-fetch fresh OSM & elevation data:
 ```bash
 node scripts/fetchCampusOsm.js
 ```
+
+## Future Enhancements
+
+* **Time-of-Day Campus Rush Model:** Dynamic crowd weights that adjust during peak class-change windows and dining rushes around hotspots like OLH, Food Plaza, and hostel corridors.
+* **Step-Free & Luggage-Friendly Mode:** Filters out `steps` edges and heavily penalizes steep gradients for accessibility, wheeled transit, and carrying heavy luggage.
+* **Night-Time Lighting Mode:** Prefers well-lit primary campus roads over dark shortcuts for safer navigation after sunset.
+* **All-Weather Routing:** Rain-aware weighting that avoids slippery stair shortcuts, unpaved footpaths, and exposed hillside stretches.
+* **Elevation Profile Chart:** Interactive cross-section graph beneath the map visualizing uphill gradients, peak altitude, and stair stretches along the active route.
+* **Direct Map-Pin Selection & Route Swap:** Click any campus landmark pin directly on the map to set Origin/Destination, paired with a one-click swap button.
